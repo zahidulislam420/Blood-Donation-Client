@@ -13,12 +13,14 @@ interface BloodGroupSelectProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  id?: string;
 }
 
 export function BloodGroupSelect({
   value,
   onChange,
   placeholder = "Select blood group",
+  id,
 }: BloodGroupSelectProps) {
   return (
     <Select
@@ -29,7 +31,7 @@ export function BloodGroupSelect({
         }
       }}
     >
-      <SelectTrigger className="w-full">
+      <SelectTrigger id={id} className="w-full">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

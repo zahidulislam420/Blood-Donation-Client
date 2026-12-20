@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -14,6 +16,8 @@ interface DistrictUpazilaSelectProps {
   upazila: string;
   onDistrictChange: (district: string) => void;
   onUpazilaChange: (upazila: string) => void;
+  districtError?: string;
+  upazilaError?: string;
 }
 
 export function DistrictUpazilaSelect({
@@ -21,55 +25,93 @@ export function DistrictUpazilaSelect({
   upazila,
   onDistrictChange,
   onUpazilaChange,
+  districtError,
+  upazilaError,
 }: DistrictUpazilaSelectProps) {
+  const districtId = useId();
+  const upazilaId = useId();
   const selectedDistrict = districts.find((item) => item.name === district);
   const districtUpazilas = selectedDistrict
     ? upazilas.filter((item) => item.district_id === selectedDistrict.id)
     : [];
 
   return (
-    <div className="flex flex-col gap-4">
-      <Select
-        value={district}
-        onValueChange={(nextDistrict) => {
-          const districtName =
-            typeof nextDistrict === "string" ? nextDistrict : "";
-          onDistrictChange(districtName);
-          onUpazilaChange("");
-        }}
-      >
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder="Select district" />
-        </SelectTrigger>
-        <SelectContent>
-          {districts.map((item) => (
-            <SelectItem key={item.id} value={item.name}>
-              {item.name}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-2">
+        <Label htmlFor={districtId}>District</Label>
+        <Select
+          value={district}
+          onValueChange={(nextDistrict) => {
+            const districtName =
+              typeof nextDistrict === "string" ? nextDistrict : "";
+            onDistrictChange(districtName);
+            onUpazilaChange("");
+          }}
+        >
+          <SelectTrigger
+            id={districtId}
+            className="w-full"
+            aria-invalid={Boolean(districtError)}
+            aria-describedby={districtError ? `${districtId}-error` : undefined}
+          >
+            <SelectValue placeholder="Select district" />
+          </SelectTrigger>
+          <SelectContent>
+            {districts.map((item) => (
+              <SelectItem key={item.id} value={item.name}>
+                {item.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {districtError && (
+          <p
+            id={`${districtId}-error`}
+            className="text-sm text-destructive"
+            role="alert"
+          >
+            {districtError}
+          </p>
+        )}
+      </div>
 
-      <Select
-        value={upazila}
-        disabled={!selectedDistrict}
-        onValueChange={(nextUpazila) => {
-          if (typeof nextUpazila === "string") {
-            onUpazilaChange(nextUpazila);
-          }
-        }}
-      >
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder="Select upazila" />
-        </SelectTrigger>
-        <SelectContent>
-          {districtUpazilas.map((item) => (
-            <SelectItem key={item.id} value={item.name}>
-              {item.name}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <div className="space-y-2">
+        <Label htmlFor={upazilaId}>Upazila</Label>
+        <Select
+          value={upazila}
+          disabled={!selectedDistrict}
+          onValueChange={(nextUpazila) => {
+            if (typeof nextUpazila === "string") {
+              onUpazilaChange(nextUpazila);
+            }
+          }}
+        >
+          <SelectTrigger
+            id={upazilaId}
+            className="w-full"
+            aria-invalid={Boolean(upazilaError)}
+            aria-describedby={upazilaError ? `${upazilaId}-error` : undefined}
+          >
+            <SelectValue placeholder="Select upazila" />
+          </SelectTrigger>
+          <SelectContent>
+            {districtUpazilas.map((item) => (
+              <SelectItem key={item.id} value={item.name}>
+                {item.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {upazilaError && (
+          <p
+            id={`${upazilaId}-error`}
+            className="text-sm text-destructive"
+            role="alert"
+          >
+            {upazilaError}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
