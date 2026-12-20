@@ -136,7 +136,7 @@ function ActionLink({
   );
 }
 
-export function DonationRequestTable({
+export default function DonationRequestTable({
   requests,
   onChanged,
   canEdit = true,

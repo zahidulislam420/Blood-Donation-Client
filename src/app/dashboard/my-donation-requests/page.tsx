@@ -3,9 +3,7 @@
 import { AlertCircle, ChevronLeft, ChevronRight, Droplets } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
-import {
-  DonationRequestTable,
-  isDonationRequestStatus,
+import DonationRequestTable, {
   type DonationRequest,
 } from "@/components/dashboard/DonationRequestTable";
 import { Button } from "@/components/ui/button";
@@ -49,6 +47,17 @@ interface DonationRequestPageData {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+function isDonationRequestStatus(
+  value: unknown,
+): value is DonationRequest["status"] {
+  return (
+    value === "pending" ||
+    value === "inprogress" ||
+    value === "done" ||
+    value === "canceled"
+  );
 }
 
 function requiredString(
