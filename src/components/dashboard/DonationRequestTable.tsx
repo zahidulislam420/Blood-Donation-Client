@@ -48,6 +48,8 @@ export interface DonationRequest {
   status: DonationRequestStatus;
   donorName?: string | null;
   donorEmail?: string | null;
+  requesterName?: string | null;
+  requesterEmail?: string | null;
 }
 
 export function isDonationRequestStatus(
@@ -67,6 +69,7 @@ interface DonationRequestTableProps {
   canEdit?: boolean;
   canDelete?: boolean;
   canChangeStatus?: boolean;
+  showRequester?: boolean;
 }
 
 const STATUS_STYLES: Record<DonationRequestStatus, string> = {
@@ -142,6 +145,7 @@ export default function DonationRequestTable({
   canEdit = true,
   canDelete = true,
   canChangeStatus = true,
+  showRequester = false,
 }: DonationRequestTableProps) {
   const [requestToDelete, setRequestToDelete] =
     useState<DonationRequest | null>(null);
@@ -204,10 +208,11 @@ export default function DonationRequestTable({
   return (
     <>
       <div className="overflow-hidden rounded-xl border border-slate-200">
-        <Table className="min-w-[1100px]">
+        <Table className={showRequester ? "min-w-[1250px]" : "min-w-[1100px]"}>
           <TableHeader className="bg-slate-50">
             <TableRow className="hover:bg-slate-50">
               <TableHead className="pl-4">Recipient</TableHead>
+              {showRequester && <TableHead>Requester</TableHead>}
               <TableHead>Location</TableHead>
               <TableHead>Donation date</TableHead>
               <TableHead>Time</TableHead>
@@ -223,6 +228,22 @@ export default function DonationRequestTable({
                 <TableCell className="pl-4 font-medium text-slate-900">
                   {request.recipientName}
                 </TableCell>
+                {showRequester && (
+                  <TableCell>
+                    {request.requesterName || request.requesterEmail ? (
+                      <div className="space-y-0.5">
+                        <p className="font-medium text-slate-800">
+                          {request.requesterName || "-"}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {request.requesterEmail || "-"}
+                        </p>
+                      </div>
+                    ) : (
+                      <span className="text-slate-400">-</span>
+                    )}
+                  </TableCell>
+                )}
                 <TableCell>
                   <span className="text-slate-800">
                     {request.recipientDistrict}
