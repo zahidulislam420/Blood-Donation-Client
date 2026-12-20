@@ -52,5 +52,12 @@ export function getDashboardNavItems(role: string) {
 }
 
 export function isDashboardRouteAllowed(role: string, pathname: string) {
+  if (
+    (role === "donor" || role === "admin") &&
+    /^\/dashboard\/edit-donation-request\/[^/]+$/.test(pathname)
+  ) {
+    return true;
+  }
+
   return getDashboardNavItems(role).some((item) => item.href === pathname);
 }
