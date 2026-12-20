@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import DonationRequestTable, {
   type DonationRequest,
 } from "@/components/dashboard/DonationRequestTable";
+import { AdminStats } from "@/components/dashboard/AdminStats";
 import { WelcomeSection } from "@/components/dashboard/WelcomeSection";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -302,10 +303,13 @@ function DonorRecentRequests() {
 export default function DashboardPage() {
   const { data: session } = authClient.useSession();
   const user = session?.user;
+  const isAdminOrVolunteer =
+    user?.role === "admin" || user?.role === "volunteer";
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">
       <WelcomeSection userName={user?.name || "User"} />
+      {isAdminOrVolunteer && <AdminStats />}
       {user?.role === "donor" && <DonorRecentRequests />}
     </div>
   );
