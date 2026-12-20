@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { ArrowRight, HeartHandshake, LoaderCircle } from "lucide-react";
@@ -26,8 +27,25 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
+function getLoginRedirectPath(): string {
+  const redirectPath = new URLSearchParams(window.location.search).get(
+    "redirect",
+  );
+
+  if (
+    redirectPath?.startsWith("/") &&
+    !redirectPath.startsWith("//") &&
+    !redirectPath.startsWith("/\\")
+  ) {
+    return redirectPath;
+  }
+
+  return "/dashboard";
+}
+
 export default function LoginPage() {
   const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
   const {
     register,
     handleSubmit,
@@ -53,7 +71,7 @@ export default function LoginPage() {
       }
 
       toast.success("You are now signed in.");
-      router.push("/dashboard");
+      router.replace(getLoginRedirectPath());
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -61,6 +79,34 @@ export default function LoginPage() {
           : "Unable to sign in. Please try again.",
       );
     }
+  }
+
+  useEffect(() => {
+    if (isPending || !session) {
+      return;
+    }
+
+    router.replace(getLoginRedirectPath());
+  }, [isPending, router, session]);
+
+  if (isPending || session) {
+    return (
+      <main
+        className="flex flex-1 items-center justify-center bg-white px-4 py-10 sm:px-6 sm:py-14"
+        role="status"
+        aria-label="Checking your session"
+      >
+        <div className="flex flex-col items-center gap-3 text-center">
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-8 animate-spin text-primary"
+          />
+          <p className="text-sm font-medium text-slate-600">
+            Checking your session...
+          </p>
+        </div>
+      </main>
+    );
   }
 
   return (
