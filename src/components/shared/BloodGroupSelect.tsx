@@ -12,6 +12,7 @@ import { BLOOD_GROUPS } from "@/lib/constants";
 interface BloodGroupSelectProps {
   value: string;
   onChange: (value: string) => void;
+  disabled?: boolean;
   placeholder?: string;
   id?: string;
 }
@@ -19,12 +20,14 @@ interface BloodGroupSelectProps {
 export function BloodGroupSelect({
   value,
   onChange,
+  disabled = false,
   placeholder = "Select blood group",
   id,
 }: BloodGroupSelectProps) {
   return (
     <Select
       value={value}
+      disabled={disabled}
       onValueChange={(nextValue) => {
         if (typeof nextValue === "string") {
           onChange(nextValue);

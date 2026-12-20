@@ -16,6 +16,7 @@ interface DistrictUpazilaSelectProps {
   upazila: string;
   onDistrictChange: (district: string) => void;
   onUpazilaChange: (upazila: string) => void;
+  disabled?: boolean;
   districtError?: string;
   upazilaError?: string;
 }
@@ -25,6 +26,7 @@ export function DistrictUpazilaSelect({
   upazila,
   onDistrictChange,
   onUpazilaChange,
+  disabled = false,
   districtError,
   upazilaError,
 }: DistrictUpazilaSelectProps) {
@@ -41,6 +43,7 @@ export function DistrictUpazilaSelect({
         <Label htmlFor={districtId}>District</Label>
         <Select
           value={district}
+          disabled={disabled}
           onValueChange={(nextDistrict) => {
             const districtName =
               typeof nextDistrict === "string" ? nextDistrict : "";
@@ -79,7 +82,7 @@ export function DistrictUpazilaSelect({
         <Label htmlFor={upazilaId}>Upazila</Label>
         <Select
           value={upazila}
-          disabled={!selectedDistrict}
+          disabled={disabled || !selectedDistrict}
           onValueChange={(nextUpazila) => {
             if (typeof nextUpazila === "string") {
               onUpazilaChange(nextUpazila);
