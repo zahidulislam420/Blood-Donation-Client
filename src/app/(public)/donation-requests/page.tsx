@@ -17,6 +17,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { Stagger } from "@/components/motion/Stagger";
+import { StaggerItem } from "@/components/motion/StaggerItem";
 
 const PAGE_SIZE = 9;
 
@@ -167,7 +170,7 @@ function getPageItems(
 
 function RequestCard({ request }: { request: PublicDonationRequest }) {
   return (
-    <Card className="flex h-full min-h-80 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
+    <Card className="flex h-full min-h-80 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-lg font-semibold leading-6 text-slate-900">
           {request.recipientName}
@@ -216,7 +219,7 @@ function RequestCard({ request }: { request: PublicDonationRequest }) {
 
       <Link
         href={`/donation-requests/${encodeURIComponent(request.id)}`}
-        className={`${buttonVariants({ variant: "default" })} mt-auto w-full`}
+        className={`${buttonVariants({ variant: "default" })} mt-auto w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]`}
       >
         <Eye aria-hidden="true" />
         View
@@ -339,16 +342,18 @@ export default function PublicDonationRequestsPage() {
             aria-hidden="true"
             className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-red-500/10 sm:-right-4 sm:size-80"
           />
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
-            Community requests
-          </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Blood Donation Requests
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-            Browse current requests and find a way to help someone in your
-            community.
-          </p>
+          <FadeIn>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
+              Community requests
+            </p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Blood Donation Requests
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+              Browse current requests and find a way to help someone in your
+              community.
+            </p>
+          </FadeIn>
         </div>
       </section>
 
@@ -387,16 +392,23 @@ export default function PublicDonationRequestsPage() {
                 {loadError}
               </p>
             </div>
-            <Button type="button" variant="outline" onClick={retryLoading}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={retryLoading}
+              className="motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]"
+            >
               Try again
             </Button>
           </div>
         ) : pageData && pageData.requests.length > 0 ? (
-          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {pageData.requests.map((request) => (
-              <RequestCard key={request.id} request={request} />
+              <StaggerItem key={request.id} className="h-full">
+                <RequestCard request={request} />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-14 text-center shadow-sm">
             <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
@@ -428,6 +440,7 @@ export default function PublicDonationRequestsPage() {
                 size="sm"
                 disabled={isLoading || page <= 1}
                 onClick={() => changePage(page - 1, totalPages)}
+                className="motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]"
               >
                 <ChevronLeft aria-hidden="true" />
                 Previous
@@ -443,6 +456,7 @@ export default function PublicDonationRequestsPage() {
                     aria-current={item === page ? "page" : undefined}
                     disabled={isLoading}
                     onClick={() => changePage(item, totalPages)}
+                    className="motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]"
                   >
                     {item}
                   </Button>
@@ -462,6 +476,7 @@ export default function PublicDonationRequestsPage() {
                 size="sm"
                 disabled={isLoading || page >= totalPages}
                 onClick={() => changePage(page + 1, totalPages)}
+                className="motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]"
               >
                 Next
                 <ChevronRight aria-hidden="true" />

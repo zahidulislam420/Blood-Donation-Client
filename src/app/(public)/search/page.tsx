@@ -18,6 +18,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { Stagger } from "@/components/motion/Stagger";
+import { StaggerItem } from "@/components/motion/StaggerItem";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
 import { DistrictUpazilaSelect } from "@/components/shared/DistrictUpazilaSelect";
 import { api } from "@/lib/api";
@@ -140,7 +143,7 @@ function getInitials(name: string): string {
 
 function DonorCard({ donor }: { donor: Donor }) {
   return (
-    <Card className="flex h-full min-h-64 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
+    <Card className="flex h-full min-h-64 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
       <div className="flex items-center gap-4">
         <Avatar className="size-14 border-2 border-red-100 bg-red-50">
           {donor.avatar && <AvatarImage src={donor.avatar} alt={donor.name} />}
@@ -319,16 +322,18 @@ export default function SearchDonorsPage() {
             aria-hidden="true"
             className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-red-500/10 sm:-right-4 sm:size-80"
           />
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
-            Find your match
-          </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Search Blood Donors
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
-            Find a blood donor by group or location and connect with someone
-            ready to help.
-          </p>
+          <FadeIn>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
+              Find your match
+            </p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Search Blood Donors
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+              Find a blood donor by group or location and connect with someone
+              ready to help.
+            </p>
+          </FadeIn>
         </div>
       </section>
 
@@ -386,7 +391,7 @@ export default function SearchDonorsPage() {
                 type="button"
                 variant="outline"
                 onClick={handleReset}
-                className="h-10 w-full sm:w-auto"
+                className="h-10 w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] sm:w-auto"
               >
                 <RotateCcw aria-hidden="true" />
                 Reset
@@ -394,7 +399,7 @@ export default function SearchDonorsPage() {
               <Button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-10 w-full sm:w-auto"
+                className="h-10 w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] sm:w-auto"
               >
                 <SearchIcon aria-hidden="true" />
                 Search
@@ -430,7 +435,7 @@ export default function SearchDonorsPage() {
                   type="button"
                   onClick={() => void handleDownloadPdf()}
                   disabled={isDownloadingPdf}
-                  className="h-10 w-full sm:w-auto"
+                  className="h-10 w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] sm:w-auto"
                 >
                   {isDownloadingPdf ? (
                     <LoaderCircle
@@ -473,16 +478,19 @@ export default function SearchDonorsPage() {
                   variant="outline"
                   onClick={handleTryAgain}
                   disabled={!submittedFilters}
+                  className="motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]"
                 >
                   Try again
                 </Button>
               </div>
             ) : donors.length > 0 ? (
-              <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <Stagger className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {donors.map((donor) => (
-                  <DonorCard key={donor.email} donor={donor} />
+                  <StaggerItem key={donor.email} className="h-full">
+                    <DonorCard donor={donor} />
+                  </StaggerItem>
                 ))}
-              </div>
+              </Stagger>
             ) : (
               <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm">
                 <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-red-700">

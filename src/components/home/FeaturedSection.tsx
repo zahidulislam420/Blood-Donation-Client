@@ -5,6 +5,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { Stagger } from "@/components/motion/Stagger";
+import { StaggerItem } from "@/components/motion/StaggerItem";
 
 const FEATURES = [
   {
@@ -37,7 +40,7 @@ export function FeaturedSection() {
   return (
     <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <FadeIn className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             Why donate with LifeDrop
           </p>
@@ -48,26 +51,25 @@ export function FeaturedSection() {
             A simple, community-powered way to bring blood donors and people in
             need closer together.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+        <Stagger className="mt-9 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {FEATURES.map(({ icon: Icon, title, description }) => (
-            <Card
-              key={title}
-              className="h-full min-h-56 border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6"
-            >
-              <span className="flex size-12 items-center justify-center rounded-xl bg-red-50 text-red-700">
-                <Icon aria-hidden="true" className="size-6" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                {description}
-              </p>
-            </Card>
+            <StaggerItem key={title} className="h-full">
+              <Card className="h-full min-h-56 border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-red-50 text-red-700">
+                  <Icon aria-hidden="true" className="size-6" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold text-slate-900">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {description}
+                </p>
+              </Card>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

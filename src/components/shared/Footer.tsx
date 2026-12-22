@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
@@ -54,7 +55,7 @@ function FooterLink({ href, children }: { href: string; children: string }) {
 export function Footer() {
   return (
     <footer className="mt-auto bg-slate-900 text-white">
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <FadeIn className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
@@ -173,7 +174,7 @@ export function Footer() {
         <p className="mt-5 text-center text-xs text-slate-500">
           © {new Date().getFullYear()} LifeDrop. All rights reserved.
         </p>
-      </div>
+      </FadeIn>
     </footer>
   );
 }

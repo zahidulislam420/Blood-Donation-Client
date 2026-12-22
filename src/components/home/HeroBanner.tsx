@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { Stagger } from "@/components/motion/Stagger";
+import { StaggerItem } from "@/components/motion/StaggerItem";
 
 const HIGHLIGHTS = ["Free to join", "Verified donors", "Across Bangladesh"];
 
@@ -18,41 +20,51 @@ export function HeroBanner() {
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-red-300">
-              Give blood. Give hope.
-            </p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Save lives with the gift of blood donation.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              Every donation brings hope closer. Join a caring community across
-              Bangladesh and help connect people with the blood they need.
-            </p>
+          <Stagger className="max-w-2xl" animateOnLoad>
+            <StaggerItem>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-red-300">
+                Give blood. Give hope.
+              </p>
+            </StaggerItem>
+            <StaggerItem className="mt-4">
+              <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Save lives with the gift of blood donation.
+              </h1>
+            </StaggerItem>
+            <StaggerItem className="mt-5 max-w-xl">
+              <p className="text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                Every donation brings hope closer. Join a caring community
+                across Bangladesh and help connect people with the blood they
+                need.
+              </p>
+            </StaggerItem>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/register"
-                className={buttonVariants({
-                  variant: "default",
-                  size: "lg",
-                  className: "h-11 w-full px-5 shadow-lg shadow-red-950/30 sm:w-auto",
-                })}
-              >
-                Join as a donor
-              </Link>
-              <Link
-                href="/search"
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "lg",
-                  className:
-                    "h-11 w-full border-white/30 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white sm:w-auto",
-                })}
-              >
-                Search Donors
-              </Link>
-            </div>
+            <StaggerItem className="mt-8">
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/register"
+                  className={buttonVariants({
+                    variant: "default",
+                    size: "lg",
+                    className:
+                      "h-11 w-full px-5 shadow-lg shadow-red-950/30 motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] sm:w-auto",
+                  })}
+                >
+                  Join as a donor
+                </Link>
+                <Link
+                  href="/search"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className:
+                      "h-11 w-full border-white/30 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] sm:w-auto",
+                  })}
+                >
+                  Search Donors
+                </Link>
+              </div>
+            </StaggerItem>
 
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
               {HIGHLIGHTS.map((highlight) => (
@@ -68,7 +80,7 @@ export function HeroBanner() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Stagger>
 
           <div className="mx-auto w-full max-w-md lg:max-w-none">
             <svg
