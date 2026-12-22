@@ -2,13 +2,16 @@
 
 import {
   AlertCircle,
+  Download,
   Droplets,
+  LoaderCircle,
   Mail,
   MapPin,
   RotateCcw,
   Search as SearchIcon,
 } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
 import { DistrictUpazilaSelect } from "@/components/shared/DistrictUpazilaSelect";
 import { api } from "@/lib/api";
+import { generateDonorsPdf } from "@/lib/pdf/generateDonorsPdf";
 
 interface DonorSearchFilters {
   bloodGroup?: string;
@@ -212,6 +216,7 @@ export default function SearchDonorsPage() {
   const [total, setTotal] = useState(0);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [submittedFilters, setSubmittedFilters] =
     useState<DonorSearchFilters | null>(null);
   const requestId = useRef(0);
@@ -278,6 +283,27 @@ export default function SearchDonorsPage() {
   function handleTryAgain() {
     if (submittedFilters) {
       void runSearch(submittedFilters);
+    }
+  }
+
+  async function handleDownloadPdf() {
+    if (
+      isDownloadingPdf ||
+      status !== "success" ||
+      donors.length === 0 ||
+      !submittedFilters
+    ) {
+      return;
+    }
+
+    setIsDownloadingPdf(true);
+    try {
+      await generateDonorsPdf(donors, submittedFilters);
+      toast.success("PDF downloaded");
+    } catch {
+      toast.error("Could not generate the PDF");
+    } finally {
+      setIsDownloadingPdf(false);
     }
   }
 
@@ -391,7 +417,7 @@ export default function SearchDonorsPage() {
           </div>
         ) : (
           <section className="mt-8" aria-live="polite">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
                 {status === "success"
                   ? `${total} ${total === 1 ? "donor" : "donors"} found`
@@ -399,6 +425,24 @@ export default function SearchDonorsPage() {
                     ? "Searching for donors"
                     : "Donor search"}
               </h2>
+              {status === "success" && donors.length > 0 && (
+                <Button
+                  type="button"
+                  onClick={() => void handleDownloadPdf()}
+                  disabled={isDownloadingPdf}
+                  className="h-10 w-full sm:w-auto"
+                >
+                  {isDownloadingPdf ? (
+                    <LoaderCircle
+                      aria-hidden="true"
+                      className="animate-spin"
+                    />
+                  ) : (
+                    <Download aria-hidden="true" />
+                  )}
+                  {isDownloadingPdf ? "Generating PDF..." : "Download PDF"}
+                </Button>
+              )}
             </div>
 
             {status === "loading" ? (
