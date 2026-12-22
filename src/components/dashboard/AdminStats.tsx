@@ -182,7 +182,7 @@ export function AdminStats() {
         icon={Banknote}
         title="Total Funding"
         value={stats.totalFunding}
-        prefix="$"
+        prefix="৳"
       />
       <StatCard
         icon={Droplet}
