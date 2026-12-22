@@ -10,7 +10,12 @@ import {
   RotateCcw,
   Search as SearchIcon,
 } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -21,9 +26,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Stagger } from "@/components/motion/Stagger";
 import { StaggerItem } from "@/components/motion/StaggerItem";
+import { SectionWave } from "@/components/shared/SectionWave";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
 import { DistrictUpazilaSelect } from "@/components/shared/DistrictUpazilaSelect";
 import { api } from "@/lib/api";
+import { BLOOD_GROUPS } from "@/lib/constants";
 import { generateDonorsPdf } from "@/lib/pdf/generateDonorsPdf";
 
 interface DonorSearchFilters {
@@ -47,6 +54,19 @@ interface DonorSearchResults {
 }
 
 type SearchStatus = "idle" | "loading" | "success" | "error";
+
+function subscribeToLocation(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getLocationSearch() {
+  return window.location.search;
+}
+
+function getServerLocationSearch() {
+  return "";
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -143,49 +163,91 @@ function getInitials(name: string): string {
 
 function DonorCard({ donor }: { donor: Donor }) {
   return (
-    <Card className="flex h-full min-h-64 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
-      <div className="flex items-center gap-4">
-        <Avatar className="size-14 border-2 border-red-100 bg-red-50">
+    <>
+      <Card className="card-donor-default-layout flex h-full min-h-64 flex-col border border-border bg-card p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
+        <div className="flex items-center gap-4">
+          <Avatar className="size-14 border-2 border-primary/25 bg-primary/10">
+            {donor.avatar && <AvatarImage src={donor.avatar} alt={donor.name} />}
+            <AvatarFallback className="text-base">
+              {getInitials(donor.name)}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-lg font-semibold text-foreground">
+              {donor.name}
+            </h3>
+            <Badge className="mt-1 h-auto border border-primary/25 bg-primary/10 px-3 py-1 text-base font-bold text-primary">
+              {donor.bloodGroup}
+            </Badge>
+          </div>
+        </div>
+        <div className="mt-6 space-y-4 border-t border-border pt-5">
+          <div className="flex items-start gap-3 text-sm text-muted-foreground">
+            <MapPin
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-primary"
+            />
+            <p>
+              <span className="font-medium text-foreground">{donor.district}</span>
+              <span>, {donor.upazila}</span>
+            </p>
+          </div>
+          <div className="flex min-w-0 items-start gap-3 text-sm text-muted-foreground">
+            <Mail
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-primary"
+            />
+            <a
+              href={`mailto:${donor.email}`}
+              className="min-w-0 break-all transition-colors hover:text-primary"
+            >
+              {donor.email}
+            </a>
+          </div>
+        </div>
+      </Card>
+      <Card className="card-donor-light-layout hidden card-donor h-full min-h-64">
+      <div className="card-donor-band">
+        <span className="card-donor-blood">{donor.bloodGroup}</span>
+      </div>
+      <div className="card-donor-content">
+        <Avatar className="card-donor-avatar">
           {donor.avatar && <AvatarImage src={donor.avatar} alt={donor.name} />}
           <AvatarFallback className="text-base">
             {getInitials(donor.name)}
           </AvatarFallback>
         </Avatar>
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-lg font-semibold text-slate-900">
-            {donor.name}
-          </h3>
-          <Badge className="mt-1 h-auto border border-red-200 bg-red-50 px-3 py-1 text-base font-bold text-red-700">
-            {donor.bloodGroup}
-          </Badge>
-        </div>
-      </div>
+        <h3 className="mt-3 truncate text-lg font-semibold text-foreground">
+          {donor.name}
+        </h3>
 
-      <div className="mt-6 space-y-4 border-t border-slate-100 pt-5">
-        <div className="flex items-start gap-3 text-sm text-slate-600">
-          <MapPin
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-red-600"
-          />
-          <p>
-            <span className="font-medium text-slate-800">{donor.district}</span>
-            <span>, {donor.upazila}</span>
-          </p>
-        </div>
-        <div className="flex min-w-0 items-start gap-3 text-sm text-slate-600">
-          <Mail
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-red-600"
-          />
-          <a
-            href={`mailto:${donor.email}`}
-            className="min-w-0 break-all transition-colors hover:text-red-700"
-          >
-            {donor.email}
-          </a>
+        <div className="mt-4 space-y-4 border-t border-border pt-5">
+          <div className="flex items-start gap-3 text-sm text-muted-foreground">
+            <MapPin
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-primary"
+            />
+            <p>
+              <span className="font-medium text-foreground">{donor.district}</span>
+              <span>, {donor.upazila}</span>
+            </p>
+          </div>
+          <div className="flex min-w-0 items-start gap-3 text-sm text-muted-foreground">
+            <Mail
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0 text-primary"
+            />
+            <a
+              href={`mailto:${donor.email}`}
+              className="min-w-0 break-all transition-colors hover:text-primary"
+            >
+              {donor.email}
+            </a>
+          </div>
         </div>
       </div>
-    </Card>
+      </Card>
+    </>
   );
 }
 
@@ -193,7 +255,7 @@ function DonorCardSkeleton() {
   return (
     <Card
       aria-hidden="true"
-      className="flex min-h-64 flex-col border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="flex min-h-64 flex-col border border-border bg-card p-5 shadow-sm sm:p-6"
     >
       <div className="flex items-center gap-4">
         <Skeleton className="size-14 shrink-0 rounded-full" />
@@ -202,7 +264,7 @@ function DonorCardSkeleton() {
           <Skeleton className="h-7 w-14 rounded-full" />
         </div>
       </div>
-      <div className="mt-6 space-y-4 border-t border-slate-100 pt-5">
+      <div className="mt-6 space-y-4 border-t border-border pt-5">
         <Skeleton className="h-4 w-44 max-w-full" />
         <Skeleton className="h-4 w-52 max-w-full" />
       </div>
@@ -211,7 +273,20 @@ function DonorCardSkeleton() {
 }
 
 export default function SearchDonorsPage() {
-  const [bloodGroup, setBloodGroup] = useState("");
+  const locationSearch = useSyncExternalStore(
+    subscribeToLocation,
+    getLocationSearch,
+    getServerLocationSearch,
+  );
+  const requestedBloodGroup = new URLSearchParams(locationSearch).get(
+    "bloodGroup",
+  );
+  const queryBloodGroup =
+    BLOOD_GROUPS.find((group) => group === requestedBloodGroup) ?? "";
+  const [bloodGroupOverride, setBloodGroupOverride] = useState<string | null>(
+    null,
+  );
+  const bloodGroup = bloodGroupOverride ?? queryBloodGroup;
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
   const [status, setStatus] = useState<SearchStatus>("idle");
@@ -272,7 +347,7 @@ export default function SearchDonorsPage() {
 
   function handleReset() {
     requestId.current += 1;
-    setBloodGroup("");
+    setBloodGroupOverride("");
     setDistrict("");
     setUpazila("");
     setStatus("idle");
@@ -316,17 +391,17 @@ export default function SearchDonorsPage() {
 
   return (
     <div className="flex-1">
-      <section className="px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
-        <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:px-9 sm:py-10">
+      <section className="wave-section bg-hero px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
+        <div className="bg-crimson relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:px-9 sm:py-10">
           <div
             aria-hidden="true"
-            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-red-500/10 sm:-right-4 sm:size-80"
+            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-primary/10 sm:-right-4 sm:size-80"
           />
           <FadeIn>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
               Find your match
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Search Blood Donors
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
@@ -335,15 +410,16 @@ export default function SearchDonorsPage() {
             </p>
           </FadeIn>
         </div>
+        <SectionWave tone="tint" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
-        <Card className="gap-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="bg-tint mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <Card className="gap-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
           <div className="mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
+            <h2 className="text-lg font-semibold text-foreground sm:text-xl">
               Donor search
             </h2>
-            <p className="mt-1 text-sm leading-6 text-slate-600">
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
               Choose one or more filters to find donors in your community.
             </p>
           </div>
@@ -356,7 +432,7 @@ export default function SearchDonorsPage() {
                   id="donor-blood-group"
                   value={bloodGroup}
                   onChange={(value) => {
-                    setBloodGroup(value);
+                    setBloodGroupOverride(value);
                     clearValidationError();
                   }}
                   disabled={status === "loading"}
@@ -386,7 +462,7 @@ export default function SearchDonorsPage() {
               </p>
             )}
 
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
@@ -409,21 +485,21 @@ export default function SearchDonorsPage() {
         </Card>
 
         {status === "idle" ? (
-          <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-10 text-center sm:py-12">
-            <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-red-700">
+          <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-background/70 px-5 py-10 text-center sm:py-12">
+            <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Droplets aria-hidden="true" className="size-7" />
             </span>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-foreground">
               Ready to find a donor?
             </h2>
-            <p className="max-w-md text-sm leading-6 text-slate-600">
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">
               Choose a blood group or location and press Search.
             </p>
           </div>
         ) : (
           <section className="mt-8" aria-live="polite">
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
+              <h2 className="text-lg font-semibold text-foreground sm:text-xl">
                 {status === "success"
                   ? `${total} ${total === 1 ? "donor" : "donors"} found`
                   : status === "loading"
@@ -461,15 +537,15 @@ export default function SearchDonorsPage() {
                 ))}
               </div>
             ) : status === "error" ? (
-              <div className="flex flex-col items-center gap-4 rounded-2xl border border-red-100 bg-white px-5 py-12 text-center shadow-sm">
-                <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+              <div className="flex flex-col items-center gap-4 rounded-2xl border border-primary/25 bg-card px-5 py-12 text-center shadow-sm">
+                <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <AlertCircle aria-hidden="true" className="size-6" />
                 </span>
                 <div className="space-y-1">
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-foreground">
                     We couldn’t complete your search
                   </h3>
-                  <p className="max-w-lg text-sm text-slate-600" role="alert">
+                  <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                     {searchError}
                   </p>
                 </div>
@@ -492,14 +568,14 @@ export default function SearchDonorsPage() {
                 ))}
               </Stagger>
             ) : (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm">
-                <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-red-700">
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card px-5 py-12 text-center shadow-sm">
+                <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Droplets aria-hidden="true" className="size-7" />
                 </span>
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-lg font-semibold text-foreground">
                   No donors found for this search
                 </h3>
-                <p className="max-w-md text-sm leading-6 text-slate-600">
+                <p className="max-w-md text-sm leading-6 text-muted-foreground">
                   Try a different blood group or location to see more donors.
                 </p>
               </div>

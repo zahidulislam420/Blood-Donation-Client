@@ -90,7 +90,7 @@ function StatsSkeletons() {
       {Array.from({ length: 3 }, (_, index) => (
         <div
           key={index}
-          className="flex min-h-44 flex-col justify-between rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-900/10 sm:p-6"
+          className="flex min-h-44 flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
         >
           <Skeleton className="size-12 rounded-xl" />
           <div className="space-y-3">
@@ -154,11 +154,11 @@ export function AdminStats() {
 
   if (loadError || !stats) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-red-100 bg-white px-5 py-10 text-center shadow-sm">
-        <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+      <div className="flex flex-col items-center gap-4 rounded-xl border border-primary/25 bg-card px-5 py-10 text-center shadow-sm">
+        <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <AlertCircle aria-hidden="true" className="size-6" />
         </span>
-        <p className="max-w-xl text-sm text-slate-600" role="alert">
+        <p className="max-w-xl text-sm text-muted-foreground" role="alert">
           {loadError ?? "Unable to load dashboard statistics. Please try again."}
         </p>
         <Button type="button" variant="outline" onClick={retryLoading}>

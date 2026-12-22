@@ -155,9 +155,9 @@ export default function CreateDonationRequestPage() {
 
   return (
     <section className="mx-auto w-full max-w-5xl">
-      <Card className="border border-slate-200 bg-white shadow-sm">
-        <CardHeader className="border-b border-slate-100 px-5 py-5 sm:px-7">
-          <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
+      <Card className="border border-border bg-card shadow-sm">
+        <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
+          <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
             Create Donation Request
           </CardTitle>
           <CardDescription className="text-sm leading-6">
@@ -167,7 +167,7 @@ export default function CreateDonationRequestPage() {
         <CardContent className="px-5 py-5 sm:px-7 sm:py-7">
           {isBlocked && (
             <div
-              className="mb-6 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800"
+              className="mb-6 flex items-start gap-3 rounded-lg border border-primary/25 bg-primary/10 p-4 text-sm font-medium text-primary"
               role="alert"
             >
               <AlertCircle
@@ -193,7 +193,7 @@ export default function CreateDonationRequestPage() {
                   value={session?.user.name ?? ""}
                   readOnly
                   aria-readonly="true"
-                  className="bg-slate-50"
+                  className="bg-background"
                 />
               </div>
 
@@ -205,7 +205,7 @@ export default function CreateDonationRequestPage() {
                   value={session?.user.email ?? ""}
                   readOnly
                   aria-readonly="true"
-                  className="bg-slate-50"
+                  className="bg-background"
                 />
               </div>
 
@@ -346,7 +346,7 @@ export default function CreateDonationRequestPage() {
               </div>
             </div>
 
-            <div className="flex justify-end border-t border-slate-100 pt-5">
+            <div className="flex justify-end border-t border-border pt-5">
               <Button
                 type="submit"
                 className="w-full sm:w-auto"

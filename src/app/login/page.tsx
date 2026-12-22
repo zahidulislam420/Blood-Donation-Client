@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { AuthVisualPanel } from "@/components/shared/AuthVisualPanel";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -92,7 +93,7 @@ export default function LoginPage() {
   if (isPending || session) {
     return (
       <main
-        className="flex flex-1 items-center justify-center bg-white px-4 py-10 sm:px-6 sm:py-14"
+        className="auth-page-shell bg-hero flex flex-1 items-center justify-center bg-background px-4 py-10 sm:px-6 sm:py-14"
         role="status"
         aria-label="Checking your session"
       >
@@ -101,7 +102,7 @@ export default function LoginPage() {
             aria-hidden="true"
             className="size-8 animate-spin text-primary"
           />
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-sm font-medium text-muted-foreground">
             Checking your session...
           </p>
         </div>
@@ -110,26 +111,28 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-white px-4 py-10 sm:px-6 sm:py-14">
-      <section className="w-full max-w-md">
+    <main className="auth-page-shell bg-hero flex flex-1 items-center justify-center bg-background px-4 py-8 sm:px-6 sm:py-10">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-slate-900/10 lg:min-h-[680px] lg:grid-cols-[0.9fr_1.1fr]">
+        <AuthVisualPanel />
+        <section className="mx-auto flex w-full max-w-md flex-col justify-center px-5 py-8 sm:px-8 lg:max-w-none lg:px-12 lg:py-12">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
             <HeartHandshake aria-hidden="true" className="size-7" />
           </div>
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             Blood Donation
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Welcome back
           </h1>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base">
             Sign in to continue supporting your donor community.
           </p>
         </div>
 
-        <Card className="border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+        <Card className="card-premium border border-border bg-card shadow-xl shadow-slate-900/5">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-slate-900">
+            <CardTitle className="text-xl font-semibold text-foreground">
               Sign in to your account
             </CardTitle>
             <CardDescription>
@@ -148,7 +151,7 @@ export default function LoginPage() {
                   id="login-email"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder="Enter your email address"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={
                     errors.email ? "login-email-error" : undefined
@@ -193,7 +196,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 size="lg"
-                className="h-11 w-full"
+                className="h-10 w-full"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -213,7 +216,7 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-600">
+            <p className="mt-6 text-center text-sm text-muted-foreground">
               Don&apos;t have an account?{" "}
               <Link
                 href="/register"
@@ -224,7 +227,8 @@ export default function LoginPage() {
             </p>
           </CardContent>
         </Card>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

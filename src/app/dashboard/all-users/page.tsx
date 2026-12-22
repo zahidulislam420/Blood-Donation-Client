@@ -259,14 +259,16 @@ function UserTableSkeleton() {
 }
 
 const ROLE_STYLES: Record<UserRole, string> = {
-  admin: "border-red-200 bg-red-50 text-red-700",
-  volunteer: "border-blue-200 bg-blue-50 text-blue-700",
-  donor: "border-slate-200 bg-slate-100 text-slate-700",
+  admin: "border-primary/25 bg-primary/10 text-primary",
+  volunteer:
+    "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300",
+  donor: "border-border bg-muted text-foreground",
 };
 
 const STATUS_STYLES: Record<UserStatus, string> = {
-  active: "border-green-200 bg-green-50 text-green-700",
-  blocked: "border-red-200 bg-red-50 text-red-700",
+  active:
+    "border-green-200 bg-green-50 text-green-700 dark:border-green-900/60 dark:bg-green-950/40 dark:text-green-300",
+  blocked: "border-primary/25 bg-primary/10 text-primary",
 };
 
 export default function AllUsersPage() {
@@ -400,7 +402,7 @@ export default function AllUsersPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             Administration
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             All Users
           </h1>
         </div>
@@ -420,9 +422,9 @@ export default function AllUsersPage() {
         </div>
       </div>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">
+          <CardTitle className="text-lg font-semibold text-foreground">
             Users
           </CardTitle>
           <CardDescription>
@@ -436,14 +438,14 @@ export default function AllUsersPage() {
             <UserTableSkeleton />
           ) : loadError ? (
             <div className="flex flex-col items-center gap-4 px-5 py-12 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+              <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <AlertCircle aria-hidden="true" className="size-6" />
               </span>
               <div className="space-y-1">
-                <h2 className="font-semibold text-slate-900">
+                <h2 className="font-semibold text-foreground">
                   We couldn&apos;t load users
                 </h2>
-                <p className="max-w-lg text-sm text-slate-600" role="alert">
+                <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                   {loadError}
                 </p>
               </div>
@@ -452,10 +454,10 @@ export default function AllUsersPage() {
               </Button>
             </div>
           ) : pageData && pageData.users.length > 0 ? (
-            <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+            <div className="overflow-hidden rounded-b-xl border-t border-border">
               <Table className="min-w-[900px]">
-                <TableHeader className="bg-slate-50">
-                  <TableRow className="hover:bg-slate-50">
+                <TableHeader className="bg-background">
+                  <TableRow className="hover:bg-background">
                     <TableHead className="pl-4">Avatar</TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Name</TableHead>
@@ -479,10 +481,10 @@ export default function AllUsersPage() {
                             <AvatarFallback>{initials}</AvatarFallback>
                           </Avatar>
                         </TableCell>
-                        <TableCell className="text-slate-700">
+                        <TableCell className="text-foreground">
                           {user.email}
                         </TableCell>
-                        <TableCell className="font-medium text-slate-900">
+                        <TableCell className="font-medium text-foreground">
                           {user.name}
                         </TableCell>
                         <TableCell>
@@ -507,7 +509,7 @@ export default function AllUsersPage() {
                               className={buttonVariants({
                                 variant: "ghost",
                                 size: "icon",
-                                className: "size-8 text-slate-600",
+                                className: "size-8 text-muted-foreground",
                               })}
                               aria-label={`Actions for ${user.name}`}
                               disabled={pendingUserId !== null}
@@ -602,10 +604,10 @@ export default function AllUsersPage() {
             </div>
           ) : (
             <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
-              <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+              <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <UsersRound aria-hidden="true" className="size-7" />
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-foreground">
                 No users found
               </h2>
             </div>
@@ -614,7 +616,7 @@ export default function AllUsersPage() {
       </Card>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-600" aria-live="polite">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           {isLoading
             ? "Loading results..."
             : `Showing ${firstItem}–${lastItem} of ${total}`}
@@ -651,7 +653,7 @@ export default function AllUsersPage() {
               <span
                 key={item}
                 aria-hidden="true"
-                className="px-1 text-sm text-slate-500"
+                className="px-1 text-sm text-muted-foreground"
               >
                 ...
               </span>

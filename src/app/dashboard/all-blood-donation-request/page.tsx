@@ -343,10 +343,10 @@ export default function AllBloodDonationRequestsPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             Donations
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             All Blood Donation Requests
           </h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Review and manage blood donation requests across the community.
           </p>
         </div>
@@ -371,9 +371,9 @@ export default function AllBloodDonationRequestsPage() {
         </div>
       </div>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg font-semibold text-slate-900">
+          <CardTitle className="text-lg font-semibold text-foreground">
             Donation requests
           </CardTitle>
           <CardDescription>
@@ -387,14 +387,14 @@ export default function AllBloodDonationRequestsPage() {
             <DonationRequestsSkeleton />
           ) : loadError ? (
             <div className="flex flex-col items-center gap-4 px-5 py-12 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+              <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <AlertCircle aria-hidden="true" className="size-6" />
               </span>
               <div className="space-y-1">
-                <h2 className="font-semibold text-slate-900">
+                <h2 className="font-semibold text-foreground">
                   We couldn&apos;t load donation requests
                 </h2>
-                <p className="max-w-lg text-sm text-slate-600" role="alert">
+                <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                   {loadError}
                 </p>
               </div>
@@ -413,10 +413,10 @@ export default function AllBloodDonationRequestsPage() {
             />
           ) : (
             <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
-              <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+              <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Droplets aria-hidden="true" className="size-7" />
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold text-foreground">
                 No donation requests found
               </h2>
             </div>
@@ -425,7 +425,7 @@ export default function AllBloodDonationRequestsPage() {
       </Card>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-600" aria-live="polite">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
           {isLoading
             ? "Loading results..."
             : `Showing ${firstItem}–${lastItem} of ${total}`}
@@ -462,7 +462,7 @@ export default function AllBloodDonationRequestsPage() {
               <span
                 key={item}
                 aria-hidden="true"
-                className="px-1 text-sm text-slate-500"
+                className="px-1 text-sm text-muted-foreground"
               >
                 ...
               </span>

@@ -20,6 +20,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Stagger } from "@/components/motion/Stagger";
 import { StaggerItem } from "@/components/motion/StaggerItem";
+import { SectionWave } from "@/components/shared/SectionWave";
 
 const PAGE_SIZE = 9;
 
@@ -170,61 +171,112 @@ function getPageItems(
 
 function RequestCard({ request }: { request: PublicDonationRequest }) {
   return (
-    <Card className="flex h-full min-h-80 flex-col border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <h2 className="min-w-0 text-lg font-semibold leading-6 text-slate-900">
+    <>
+      <Card className="card-ticket-default-layout flex h-full min-h-80 flex-col border border-border bg-card p-5 shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-900/10 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="min-w-0 text-lg font-semibold leading-6 text-foreground">
+            {request.recipientName}
+          </h2>
+          <Badge
+            variant="outline"
+            className="h-auto min-h-8 shrink-0 border-primary/25 bg-primary/10 px-3 py-1 text-base font-bold text-primary"
+          >
+            {request.bloodGroup}
+          </Badge>
+        </div>
+        <div className="mt-5 flex items-start gap-3 text-sm text-muted-foreground">
+          <MapPin
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-primary"
+          />
+          <p>
+            <span className="font-medium text-foreground">
+              {request.recipientDistrict}
+            </span>
+            <span>, {request.recipientUpazila}</span>
+          </p>
+        </div>
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="rounded-lg bg-background p-3">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <CalendarDays aria-hidden="true" className="size-4 text-primary" />
+              Donation date
+            </div>
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              {request.donationDate}
+            </p>
+          </div>
+          <div className="rounded-lg bg-background p-3">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Clock3 aria-hidden="true" className="size-4 text-primary" />
+              Donation time
+            </div>
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              {request.donationTime}
+            </p>
+          </div>
+        </div>
+        <Link
+          href={`/donation-requests/${encodeURIComponent(request.id)}`}
+          className={`${buttonVariants({ variant: "default" })} mt-auto w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]`}
+        >
+          <Eye aria-hidden="true" />
+          View
+        </Link>
+      </Card>
+      <Card className="card-ticket-light-layout hidden card-ticket h-full min-h-80">
+      <div className="ticket-blood">
+        <span className="ticket-blood-group">{request.bloodGroup}</span>
+      </div>
+      <div aria-hidden="true" className="ticket-divider" />
+      <div className="ticket-details">
+        <h2 className="text-lg font-semibold leading-6 text-foreground">
           {request.recipientName}
         </h2>
-        <Badge
-          variant="outline"
-          className="h-auto min-h-8 shrink-0 border-red-200 bg-red-50 px-3 py-1 text-base font-bold text-red-700"
+        <div className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
+          <MapPin
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-primary"
+          />
+          <p>
+            <span className="font-medium text-foreground">
+              {request.recipientDistrict}
+            </span>
+            <span>, {request.recipientUpazila}</span>
+          </p>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-3">
+          <div className="rounded-lg bg-background p-3">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <CalendarDays aria-hidden="true" className="size-4 text-primary" />
+              Donation date
+            </div>
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              {request.donationDate}
+            </p>
+          </div>
+          <div className="rounded-lg bg-background p-3">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Clock3 aria-hidden="true" className="size-4 text-primary" />
+              Donation time
+            </div>
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              {request.donationTime}
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href={`/donation-requests/${encodeURIComponent(request.id)}`}
+          className={`${buttonVariants({ variant: "default" })} ticket-view mt-5 motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]`}
         >
-          {request.bloodGroup}
-        </Badge>
+          <Eye aria-hidden="true" />
+          View
+        </Link>
       </div>
-
-      <div className="mt-5 flex items-start gap-3 text-sm text-slate-600">
-        <MapPin
-          aria-hidden="true"
-          className="mt-0.5 size-4 shrink-0 text-red-600"
-        />
-        <p>
-          <span className="font-medium text-slate-800">
-            {request.recipientDistrict}
-          </span>
-          <span>, {request.recipientUpazila}</span>
-        </p>
-      </div>
-
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-lg bg-slate-50 p-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <CalendarDays aria-hidden="true" className="size-4 text-red-600" />
-            Donation date
-          </div>
-          <p className="mt-2 text-sm font-semibold text-slate-900">
-            {request.donationDate}
-          </p>
-        </div>
-        <div className="rounded-lg bg-slate-50 p-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Clock3 aria-hidden="true" className="size-4 text-red-600" />
-            Donation time
-          </div>
-          <p className="mt-2 text-sm font-semibold text-slate-900">
-            {request.donationTime}
-          </p>
-        </div>
-      </div>
-
-      <Link
-        href={`/donation-requests/${encodeURIComponent(request.id)}`}
-        className={`${buttonVariants({ variant: "default" })} mt-auto w-full motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98]`}
-      >
-        <Eye aria-hidden="true" />
-        View
-      </Link>
-    </Card>
+      </Card>
+    </>
   );
 }
 
@@ -232,7 +284,7 @@ function RequestCardSkeleton() {
   return (
     <Card
       aria-hidden="true"
-      className="flex min-h-80 flex-col border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="flex min-h-80 flex-col border border-border bg-card p-5 shadow-sm sm:p-6"
     >
       <div className="flex justify-between gap-4">
         <Skeleton className="h-6 w-40 max-w-full" />
@@ -240,11 +292,11 @@ function RequestCardSkeleton() {
       </div>
       <Skeleton className="mt-6 h-4 w-48 max-w-full" />
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-3 rounded-lg bg-slate-50 p-3">
+        <div className="space-y-3 rounded-lg bg-background p-3">
           <Skeleton className="h-4 w-24" />
           <Skeleton className="h-4 w-28" />
         </div>
-        <div className="space-y-3 rounded-lg bg-slate-50 p-3">
+        <div className="space-y-3 rounded-lg bg-background p-3">
           <Skeleton className="h-4 w-24" />
           <Skeleton className="h-4 w-28" />
         </div>
@@ -336,17 +388,17 @@ export default function PublicDonationRequestsPage() {
 
   return (
     <div className="flex-1">
-      <section className="px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
-        <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:px-9 sm:py-10">
+      <section className="wave-section bg-hero px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
+        <div className="bg-crimson relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:px-9 sm:py-10">
           <div
             aria-hidden="true"
-            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-red-500/10 sm:-right-4 sm:size-80"
+            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-primary/10 sm:-right-4 sm:size-80"
           />
           <FadeIn>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
               Community requests
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Blood Donation Requests
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
@@ -355,15 +407,16 @@ export default function PublicDonationRequestsPage() {
             </p>
           </FadeIn>
         </div>
+        <SectionWave tone="tint" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <section className="bg-tint mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
+          <h2 className="text-lg font-semibold text-foreground sm:text-xl">
             Pending requests
           </h2>
           {!isLoading && !loadError && (
-            <p className="text-sm text-slate-500" aria-live="polite">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
               {total} {total === 1 ? "request" : "requests"}
             </p>
           )}
@@ -380,15 +433,15 @@ export default function PublicDonationRequestsPage() {
             ))}
           </div>
         ) : loadError ? (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-red-100 bg-white px-5 py-12 text-center shadow-sm">
-            <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-primary/25 bg-card px-5 py-12 text-center shadow-sm">
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <AlertCircle aria-hidden="true" className="size-6" />
             </span>
             <div className="space-y-1">
-              <h2 className="font-semibold text-slate-900">
+              <h2 className="font-semibold text-foreground">
                 We couldn&apos;t load donation requests
               </h2>
-              <p className="max-w-lg text-sm text-slate-600" role="alert">
+              <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                 {loadError}
               </p>
             </div>
@@ -410,14 +463,14 @@ export default function PublicDonationRequestsPage() {
             ))}
           </Stagger>
         ) : (
-          <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-14 text-center shadow-sm">
-            <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card px-5 py-14 text-center shadow-sm">
+            <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Droplets aria-hidden="true" className="size-7" />
             </span>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-foreground">
               No pending donation requests right now
             </h2>
-            <p className="max-w-md text-sm leading-6 text-slate-600">
+            <p className="max-w-md text-sm leading-6 text-muted-foreground">
               Check back later to see new requests from your community.
             </p>
           </div>
@@ -425,7 +478,7 @@ export default function PublicDonationRequestsPage() {
 
         {!loadError && totalPages > 1 && (
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-600" aria-live="polite">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
               {isLoading
                 ? "Loading results..."
                 : `Showing ${firstItem}–${lastItem} of ${total}`}
@@ -464,7 +517,7 @@ export default function PublicDonationRequestsPage() {
                   <span
                     key={item}
                     aria-hidden="true"
-                    className="px-1 text-sm text-slate-500"
+                    className="px-1 text-sm text-muted-foreground"
                   >
                     ...
                   </span>

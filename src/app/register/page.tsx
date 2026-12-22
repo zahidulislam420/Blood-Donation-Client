@@ -22,6 +22,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { AuthVisualPanel } from "@/components/shared/AuthVisualPanel";
 
 const registerSchema = z
   .object({
@@ -197,27 +198,29 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-white px-4 py-10 sm:px-6 sm:py-14">
-      <section className="w-full max-w-2xl">
+    <main className="auth-page-shell bg-hero flex flex-1 items-center justify-center bg-background px-4 py-8 sm:px-6 sm:py-10">
+      <div className="grid w-full max-w-7xl overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-slate-900/10 lg:grid-cols-[0.8fr_1.2fr]">
+        <AuthVisualPanel />
+        <section className="mx-auto flex w-full max-w-2xl flex-col justify-center px-5 py-8 sm:px-8 lg:max-w-none lg:px-10 lg:py-12">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
             <HeartHandshake aria-hidden="true" className="size-7" />
           </div>
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             Blood Donation
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Join the donor community
           </h1>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted-foreground sm:text-base">
             Create your account and help connect patients with the blood they
             need.
           </p>
         </div>
 
-        <Card className="border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+        <Card className="card-premium border border-border bg-card shadow-xl shadow-slate-900/5">
           <CardHeader>
-            <CardTitle className="text-xl font-semibold text-slate-900">
+            <CardTitle className="text-xl font-semibold text-foreground">
               Create your account
             </CardTitle>
             <CardDescription>
@@ -255,7 +258,7 @@ export default function RegisterPage() {
                     id="register-email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@example.com"
+                    placeholder="Enter your email address"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={
                       errors.email ? "register-email-error" : undefined
@@ -270,8 +273,8 @@ export default function RegisterPage() {
 
                 <div className="space-y-2 sm:col-span-2">
                   <Label htmlFor="register-avatar">Profile photo</Label>
-                  <div className="flex flex-col gap-4 rounded-lg border border-dashed border-slate-300 p-4 sm:flex-row sm:items-center">
-                    <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-red-50 text-primary">
+                  <div className="flex flex-col gap-4 rounded-lg border border-dashed border-border p-4 sm:flex-row sm:items-center">
+                    <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-primary">
                       {avatarPreview ? (
                         <Image
                           src={avatarPreview}
@@ -319,7 +322,7 @@ export default function RegisterPage() {
                           />
                         )}
                       />
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-foreground">
                         Choose an image to use as your donor profile photo.
                       </p>
                     </div>
@@ -406,7 +409,7 @@ export default function RegisterPage() {
               <Button
                 type="submit"
                 size="lg"
-                className="h-11 w-full"
+                className="h-10 w-full"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -426,7 +429,7 @@ export default function RegisterPage() {
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-600">
+            <p className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{" "}
               <Link
                 href="/login"
@@ -437,7 +440,8 @@ export default function RegisterPage() {
             </p>
           </CardContent>
         </Card>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

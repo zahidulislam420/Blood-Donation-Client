@@ -157,10 +157,10 @@ export function RequestsChart() {
   const isEmpty = data.every((point) => point.count === 0);
 
   return (
-    <Card className="border border-slate-200 bg-white shadow-sm">
+    <Card className="border border-border bg-card shadow-sm">
       <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <CardTitle className="text-lg font-semibold text-slate-900 sm:text-xl">
+          <CardTitle className="text-lg font-semibold text-foreground sm:text-xl">
             Donation Requests Overview
           </CardTitle>
           <CardDescription className="mt-1">
@@ -169,7 +169,7 @@ export function RequestsChart() {
         </div>
         <div
           aria-label="Chart time period"
-          className="flex w-full items-center gap-1 rounded-lg bg-slate-100 p-1 sm:w-auto"
+          className="flex w-full items-center gap-1 rounded-lg bg-muted p-1 sm:w-auto"
           role="group"
         >
           {RANGES.map((option) => (
@@ -192,14 +192,14 @@ export function RequestsChart() {
           <ChartSkeleton />
         ) : loadError ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-4 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <AlertCircle aria-hidden="true" className="size-6" />
             </span>
             <div className="space-y-1">
-              <h3 className="font-semibold text-slate-900">
+              <h3 className="font-semibold text-foreground">
                 We couldn&apos;t load the chart
               </h3>
-              <p className="max-w-lg text-sm text-slate-600" role="alert">
+              <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                 {loadError}
               </p>
             </div>
@@ -209,10 +209,10 @@ export function RequestsChart() {
           </div>
         ) : isEmpty ? (
           <div className="flex h-[320px] flex-col items-center justify-center gap-3 text-center">
-            <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+            <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <BarChart3 aria-hidden="true" className="size-7" />
             </span>
-            <p className="font-medium text-slate-700">
+            <p className="font-medium text-foreground">
               No requests in this period yet
             </p>
           </div>

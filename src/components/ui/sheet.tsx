@@ -50,12 +50,12 @@ function SheetContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         data-slot="sheet-overlay"
-        className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[1px] transition-opacity data-open:opacity-100 data-closed:opacity-0"
+        className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] transition-opacity data-open:opacity-100 data-closed:opacity-0"
       />
       <DialogPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 flex flex-col overflow-y-auto border-slate-200 bg-white shadow-2xl outline-none transition-transform duration-200 data-open:translate-x-0",
+          "fixed z-50 flex flex-col overflow-y-auto border-border bg-card shadow-2xl outline-none transition-transform duration-200 data-open:translate-x-0",
           sideClasses,
           className,
         )}
@@ -72,7 +72,7 @@ function SheetTitle({
   return (
     <DialogPrimitive.Title
       data-slot="sheet-title"
-      className={cn("font-semibold text-slate-900", className)}
+      className={cn("font-semibold text-foreground", className)}
       {...props}
     />
   );

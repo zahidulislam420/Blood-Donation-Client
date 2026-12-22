@@ -73,10 +73,13 @@ interface DonationRequestTableProps {
 }
 
 const STATUS_STYLES: Record<DonationRequestStatus, string> = {
-  pending: "border-yellow-200 bg-yellow-50 text-yellow-800",
-  inprogress: "border-blue-200 bg-blue-50 text-blue-800",
-  done: "border-green-200 bg-green-50 text-green-800",
-  canceled: "border-red-200 bg-red-50 text-red-800",
+  pending:
+    "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-300",
+  inprogress:
+    "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300",
+  done:
+    "border-green-200 bg-green-50 text-green-800 dark:border-green-900/60 dark:bg-green-950/40 dark:text-green-300",
+  canceled: "border-primary/25 bg-primary/10 text-primary",
 };
 
 const STATUS_LABELS: Record<DonationRequestStatus, string> = {
@@ -131,7 +134,7 @@ function ActionLink({
       className={buttonVariants({
         variant: "outline",
         size: "icon",
-        className: "size-8 text-slate-600",
+        className: "size-8 text-muted-foreground",
       })}
     >
       {children}
@@ -207,10 +210,10 @@ export default function DonationRequestTable({
 
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-slate-200">
+      <div className="overflow-hidden rounded-xl border border-border">
         <Table className={showRequester ? "min-w-[1250px]" : "min-w-[1100px]"}>
-          <TableHeader className="bg-slate-50">
-            <TableRow className="hover:bg-slate-50">
+          <TableHeader className="bg-background">
+            <TableRow className="hover:bg-background">
               <TableHead className="pl-4">Recipient</TableHead>
               {showRequester && <TableHead>Requester</TableHead>}
               <TableHead>Location</TableHead>
@@ -225,17 +228,17 @@ export default function DonationRequestTable({
           <TableBody>
             {requests.map((request) => (
               <TableRow key={request.id}>
-                <TableCell className="pl-4 font-medium text-slate-900">
+                <TableCell className="pl-4 font-medium text-foreground">
                   {request.recipientName}
                 </TableCell>
                 {showRequester && (
                   <TableCell>
                     {request.requesterName || request.requesterEmail ? (
                       <div className="space-y-0.5">
-                        <p className="font-medium text-slate-800">
+                        <p className="font-medium text-foreground">
                           {request.requesterName || "-"}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-muted-foreground">
                           {request.requesterEmail || "-"}
                         </p>
                       </div>
@@ -245,16 +248,16 @@ export default function DonationRequestTable({
                   </TableCell>
                 )}
                 <TableCell>
-                  <span className="text-slate-800">
+                  <span className="text-foreground">
                     {request.recipientDistrict}
                   </span>
-                  <span className="text-slate-500">
+                  <span className="text-muted-foreground">
                     , {request.recipientUpazila}
                   </span>
                 </TableCell>
                 <TableCell>{request.donationDate}</TableCell>
                 <TableCell>{request.donationTime}</TableCell>
-                <TableCell className="font-semibold text-red-700">
+                <TableCell className="font-semibold text-primary">
                   {request.bloodGroup}
                 </TableCell>
                 <TableCell>
@@ -263,10 +266,10 @@ export default function DonationRequestTable({
                 <TableCell>
                   {request.status === "inprogress" ? (
                     <div className="space-y-0.5">
-                      <p className="font-medium text-slate-800">
+                      <p className="font-medium text-foreground">
                         {request.donorName || "-"}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-foreground">
                         {request.donorEmail || "-"}
                       </p>
                     </div>
@@ -329,7 +332,7 @@ export default function DonationRequestTable({
                         aria-label={`Delete request for ${request.recipientName}`}
                         title="Delete request"
                         disabled={isActionPending}
-                        className="size-8 text-red-700 hover:bg-red-50 hover:text-red-800"
+                        className="size-8 text-primary hover:bg-primary/10 hover:text-primary"
                         onClick={() => setRequestToDelete(request)}
                       >
                         <Trash2 aria-hidden="true" />

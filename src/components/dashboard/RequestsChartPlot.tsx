@@ -31,7 +31,7 @@ function RequestsTooltip({
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-lg">
+    <div className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-lg">
       {label}: {count} requests
     </div>
   );
@@ -50,7 +50,7 @@ export default function RequestsChartPlot({
           margin={{ top: 8, right: 8, bottom: 18, left: -18 }}
         >
           <CartesianGrid
-            stroke="#E2E8F0"
+            stroke="var(--border)"
             strokeDasharray="3 3"
             vertical={false}
           />
@@ -58,7 +58,7 @@ export default function RequestsChartPlot({
             dataKey="label"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#64748B", fontSize: 10 }}
+            tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
             tickMargin={10}
             interval="preserveStartEnd"
             minTickGap={16}
@@ -70,16 +70,16 @@ export default function RequestsChartPlot({
             allowDecimals={false}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#64748B", fontSize: 12 }}
+            tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
             width={36}
           />
           <Tooltip
             content={RequestsTooltip}
-            cursor={{ fill: "#FEE2E2" }}
+            cursor={{ fill: "var(--primary)", fillOpacity: 0.12 }}
           />
           <Bar
             dataKey="count"
-            fill="#DC2626"
+            fill="var(--chart-1)"
             radius={[6, 6, 0, 0]}
             maxBarSize={48}
           />

@@ -208,8 +208,8 @@ function getFormValues(
 function RequestFormSkeleton() {
   return (
     <section className="mx-auto w-full max-w-5xl" role="status">
-      <Card className="border border-slate-200 bg-white shadow-sm">
-        <CardHeader className="border-b border-slate-100 px-5 py-5 sm:px-7">
+      <Card className="border border-border bg-card shadow-sm">
+        <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
           <Skeleton className="h-7 w-64 max-w-full" />
           <Skeleton className="mt-2 h-4 w-80 max-w-full" />
         </CardHeader>
@@ -370,18 +370,18 @@ export default function EditDonationRequestPage() {
 
     return (
       <section className="mx-auto w-full max-w-3xl">
-        <Card className="border border-slate-200 bg-white shadow-sm">
+        <Card className="border border-border bg-card shadow-sm">
           <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <AlertCircle aria-hidden="true" className="size-6" />
             </span>
             <div className="space-y-1">
-              <h1 className="text-xl font-semibold text-slate-900">
+              <h1 className="text-xl font-semibold text-foreground">
                 {notFound
                   ? "Donation request unavailable"
                   : "We couldn't load this donation request"}
               </h1>
-              <p className="max-w-lg text-sm leading-6 text-slate-600" role="alert">
+              <p className="max-w-lg text-sm leading-6 text-muted-foreground" role="alert">
                 {notFound
                   ? "This request could not be found or you do not have permission to edit it."
                   : loadState.message}
@@ -413,9 +413,9 @@ export default function EditDonationRequestPage() {
 
   return (
     <section className="mx-auto w-full max-w-5xl">
-      <Card className="border border-slate-200 bg-white shadow-sm">
-        <CardHeader className="border-b border-slate-100 px-5 py-5 sm:px-7">
-          <CardTitle className="text-2xl font-bold tracking-tight text-slate-900">
+      <Card className="border border-border bg-card shadow-sm">
+        <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
+          <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
             Edit Donation Request
           </CardTitle>
           <CardDescription className="text-sm leading-6">
@@ -436,7 +436,7 @@ export default function EditDonationRequestPage() {
                   value={loadedRequest?.requesterName ?? user?.name ?? ""}
                   readOnly
                   aria-readonly="true"
-                  className="bg-slate-50"
+                  className="bg-background"
                 />
               </div>
 
@@ -448,7 +448,7 @@ export default function EditDonationRequestPage() {
                   value={loadedRequest?.requesterEmail ?? user?.email ?? ""}
                   readOnly
                   aria-readonly="true"
-                  className="bg-slate-50"
+                  className="bg-background"
                 />
               </div>
 
@@ -585,7 +585,7 @@ export default function EditDonationRequestPage() {
               </div>
             </div>
 
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
               <Button
                 type="button"
                 variant="outline"

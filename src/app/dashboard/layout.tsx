@@ -21,6 +21,7 @@ import {
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import {
   getDashboardNavItems,
   isDashboardRouteAllowed,
@@ -38,7 +39,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
 function LoadingScreen() {
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-slate-50"
+      className="flex min-h-screen items-center justify-center bg-background"
       role="status"
       aria-label="Loading your dashboard"
     >
@@ -47,7 +48,7 @@ function LoadingScreen() {
           aria-hidden="true"
           className="size-9 animate-spin text-primary"
         />
-        <span className="text-sm font-medium text-slate-600">
+        <span className="text-sm font-medium text-muted-foreground">
           Loading your dashboard...
         </span>
       </div>
@@ -83,7 +84,7 @@ function SidebarContent({
           onClick={onNavigate}
           className="flex items-center gap-3"
         >
-          <span className="flex size-10 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg shadow-red-950/30">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-red-950/30">
             <HeartHandshake aria-hidden="true" className="size-5" />
           </span>
           <span className="text-xl font-bold tracking-tight text-white">
@@ -105,7 +106,7 @@ function SidebarContent({
               aria-current={isActive ? "page" : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-red-600 text-white shadow-md shadow-red-950/20"
+                  ? "bg-primary text-white shadow-md shadow-red-950/20"
                   : "text-slate-300 hover:bg-slate-800 hover:text-white"
               }`}
             >
@@ -117,6 +118,10 @@ function SidebarContent({
       </nav>
 
       <div className="border-t border-slate-700/70 p-4">
+        <div className="mb-4 flex items-center justify-between px-1">
+          <span className="text-xs font-medium text-slate-400">Appearance</span>
+          <ThemeToggle className="border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white focus-visible:ring-offset-slate-900" />
+        </div>
         <div className="mb-4 flex min-w-0 items-center gap-3 px-1">
           <UserAvatar avatarUrl={avatarUrl} name={name} size="large" />
           <div className="min-w-0">
@@ -171,7 +176,7 @@ function UserAvatar({ avatarUrl, name, size }: UserAvatarProps) {
 
   return (
     <span
-      className={`relative flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-red-100 text-sm font-bold text-red-700 ring-2 ring-white/10`}
+      className={`relative flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 text-sm font-bold text-primary ring-2 ring-white/10`}
     >
       {avatarUrl ? (
         <Image
@@ -263,7 +268,7 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="dashboard-shell min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col bg-slate-900 lg:flex">
         <SidebarContent
           avatarUrl={avatarUrl}
@@ -307,16 +312,19 @@ export default function DashboardLayout({
       )}
 
       <div className="min-h-screen lg:ml-72">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:hidden">
-          <button
-            type="button"
-            aria-label="Open dashboard menu"
-            aria-expanded={isDrawerOpen}
-            onClick={() => setIsDrawerOpen(true)}
-            className="flex size-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100"
-          >
-            <Menu aria-hidden="true" className="size-5" />
-          </button>
+        <header className="dashboard-topbar flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6 lg:hidden">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Open dashboard menu"
+              aria-expanded={isDrawerOpen}
+              onClick={() => setIsDrawerOpen(true)}
+              className="flex size-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted"
+            >
+              <Menu aria-hidden="true" className="size-5" />
+            </button>
+            <ThemeToggle />
+          </div>
           <UserAvatar avatarUrl={avatarUrl} name={name} size="small" />
         </header>
 

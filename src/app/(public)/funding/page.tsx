@@ -37,6 +37,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { authenticatedRequest } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import { SectionWave } from "@/components/shared/SectionWave";
 
 const PAGE_SIZE = 10;
 const QUICK_AMOUNTS = [100, 500, 1000, 2000];
@@ -378,17 +379,17 @@ export default function FundingPage() {
 
   return (
     <div className="flex-1">
-      <section className="px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
-        <div className="relative isolate mx-auto flex w-full max-w-7xl flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-10">
+      <section className="wave-section bg-hero px-4 pb-7 pt-6 sm:px-6 sm:pb-9 sm:pt-8 lg:px-8">
+        <div className="bg-crimson relative isolate mx-auto flex w-full max-w-7xl flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-red-950 px-6 py-8 shadow-lg shadow-slate-900/10 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-10">
           <div
             aria-hidden="true"
-            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-red-500/10 sm:-right-4 sm:size-80"
+            className="absolute -right-10 -top-20 -z-10 size-64 rounded-full border-[28px] border-primary/10 sm:-right-4 sm:size-80"
           />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-red-300">
               Give back
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Funding
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
@@ -414,26 +415,27 @@ export default function FundingPage() {
             )}
           </div>
         </div>
+        <SectionWave tone="cream" />
       </section>
 
-      <section className="mx-auto w-full max-w-7xl space-y-5 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+      <section className="bg-cream mx-auto w-full max-w-7xl space-y-5 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
+            <h2 className="text-lg font-semibold text-foreground sm:text-xl">
               Community funds
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-muted-foreground">
               Contributions that help keep our work moving.
             </p>
           </div>
           {!isLoading && !loadError && (
-            <p className="shrink-0 text-sm text-slate-500" aria-live="polite">
+            <p className="shrink-0 text-sm text-muted-foreground" aria-live="polite">
               {total} {total === 1 ? "fund" : "funds"}
             </p>
           )}
         </div>
 
-        <Card className="border border-slate-200 bg-white shadow-sm">
+        <Card className="border border-border bg-card shadow-sm">
           <CardContent className="p-0">
             {isLoading ? (
               <div
@@ -445,14 +447,14 @@ export default function FundingPage() {
               </div>
             ) : loadError ? (
               <div className="flex flex-col items-center gap-4 px-5 py-12 text-center">
-                <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+                <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <AlertCircle aria-hidden="true" className="size-6" />
                 </span>
                 <div className="space-y-1">
-                  <h2 className="font-semibold text-slate-900">
+                  <h2 className="font-semibold text-foreground">
                     We couldn&apos;t load the funding list
                   </h2>
-                  <p className="max-w-lg text-sm text-slate-600" role="alert">
+                  <p className="max-w-lg text-sm text-muted-foreground" role="alert">
                     {loadError}
                   </p>
                 </div>
@@ -473,16 +475,16 @@ export default function FundingPage() {
                 <TableBody>
                   {pageData.data.map((funding, index) => (
                     <TableRow key={`${funding.fundingDate}-${index}`}>
-                      <TableCell className="text-slate-600">
+                      <TableCell className="text-muted-foreground">
                         {(page - 1) * limit + index + 1}
                       </TableCell>
-                      <TableCell className="font-medium text-slate-900">
+                      <TableCell className="font-medium text-foreground">
                         {funding.name}
                       </TableCell>
-                      <TableCell className="font-semibold text-slate-900">
+                      <TableCell className="font-semibold text-foreground">
                         ৳{new Intl.NumberFormat("en-US").format(funding.amount)}
                       </TableCell>
-                      <TableCell className="text-slate-600">
+                      <TableCell className="text-muted-foreground">
                         {formatFundingDate(funding.fundingDate)}
                       </TableCell>
                     </TableRow>
@@ -491,10 +493,10 @@ export default function FundingPage() {
               </Table>
             ) : (
               <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
-                <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-primary">
+                <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Banknote aria-hidden="true" className="size-7" />
                 </span>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-foreground">
                   No funds yet. Be the first to give!
                 </h2>
               </div>
@@ -504,7 +506,7 @@ export default function FundingPage() {
 
         {!loadError && (
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-600" aria-live="polite">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
               {isLoading
                 ? "Loading results..."
                 : `Showing ${firstItem}–${lastItem} of ${total}`}
@@ -541,7 +543,7 @@ export default function FundingPage() {
                   <span
                     key={item}
                     aria-hidden="true"
-                    className="px-1 text-sm text-slate-500"
+                    className="px-1 text-sm text-muted-foreground"
                   >
                     ...
                   </span>
@@ -584,7 +586,7 @@ export default function FundingPage() {
               <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-500"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted-foreground"
                 >
                   ৳
                 </span>
@@ -605,13 +607,13 @@ export default function FundingPage() {
                   {errors.amount.message}
                 </p>
               ) : (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   Enter an amount between BDT 10 and BDT 100,000.
                 </p>
               )}
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-medium text-slate-700">
+              <p className="text-sm font-medium text-foreground">
                 Quick amounts
               </p>
               <div className="grid grid-cols-4 gap-2">

@@ -111,10 +111,10 @@ export function ChatWidget() {
         <section
           role="dialog"
           aria-label="Blood Donation Assistant"
-          className="mb-4 flex h-[min(500px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20"
+          className="mb-4 flex h-[min(500px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-slate-900/20"
         >
-          <header className="flex shrink-0 items-center gap-3 bg-red-600 px-4 py-3 text-white">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/15">
+          <header className="flex shrink-0 items-center gap-3 bg-primary px-4 py-3 text-white">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card/15">
               <HeartHandshake aria-hidden="true" className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -133,7 +133,7 @@ export function ChatWidget() {
               type="button"
               aria-label="Close chat"
               onClick={() => setIsOpen(false)}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-card/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
@@ -141,7 +141,7 @@ export function ChatWidget() {
 
           <div
             aria-live="polite"
-            className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-3"
+            className="flex-1 space-y-3 overflow-y-auto bg-background p-3"
           >
             {messages.map((message, index) => (
               <div
@@ -153,8 +153,8 @@ export function ChatWidget() {
                 <div
                   className={`max-w-[88%] rounded-2xl px-3 py-2 ${
                     message.role === "user"
-                      ? "rounded-br-md bg-red-600 text-white"
-                      : "rounded-bl-md bg-white text-slate-800 shadow-sm ring-1 ring-slate-200"
+                      ? "rounded-br-md bg-primary text-white"
+                      : "rounded-bl-md bg-card text-foreground shadow-sm ring-1 ring-border"
                   }`}
                 >
                   {message.role === "user" ? (
@@ -162,7 +162,7 @@ export function ChatWidget() {
                       {message.content}
                     </p>
                   ) : (
-                    <div className="text-sm leading-5 [&_a]:text-red-700 [&_a]:underline [&_li]:ml-4 [&_li]:pl-0.5 [&_ol]:my-2 [&_ol]:list-decimal [&_p]:my-1 [&_strong]:font-semibold [&_ul]:my-2 [&_ul]:list-disc">
+                    <div className="text-sm leading-5 [&_a]:text-primary [&_a]:underline [&_li]:ml-4 [&_li]:pl-0.5 [&_ol]:my-2 [&_ol]:list-decimal [&_p]:my-1 [&_strong]:font-semibold [&_ul]:my-2 [&_ul]:list-disc">
                       <ReactMarkdown>{message.content}</ReactMarkdown>
                     </div>
                   )}
@@ -177,7 +177,7 @@ export function ChatWidget() {
                     key={question}
                     type="button"
                     onClick={() => void sendMessage(question)}
-                    className="rounded-full border border-red-200 bg-white px-2.5 py-1.5 text-left text-xs font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                    className="rounded-full border border-primary/25 bg-card px-2.5 py-1.5 text-left text-xs font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {question}
                   </button>
@@ -190,7 +190,7 @@ export function ChatWidget() {
                 <div
                   role="status"
                   aria-label="Assistant is typing"
-                  className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-3 py-3 shadow-sm ring-1 ring-slate-200"
+                  className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-card px-3 py-3 shadow-sm ring-1 ring-border"
                 >
                   <span className="size-1.5 animate-bounce rounded-full bg-slate-400" />
                   <span className="size-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:150ms]" />
@@ -201,7 +201,7 @@ export function ChatWidget() {
             <div ref={messageEndRef} />
           </div>
 
-          <div className="shrink-0 border-t border-slate-200 bg-white px-3 pb-2 pt-3">
+          <div className="shrink-0 border-t border-border bg-card px-3 pb-2 pt-3">
             <form onSubmit={handleSubmit} className="flex items-center gap-2">
               <input
                 type="text"
@@ -211,18 +211,18 @@ export function ChatWidget() {
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about blood donation..."
                 aria-label="Your message"
-                className="h-10 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-100 disabled:bg-slate-100"
+                className="h-10 min-w-0 flex-1 rounded-xl border border-input bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20 disabled:bg-muted"
               />
               <button
                 type="submit"
                 disabled={isWaiting || !input.trim()}
                 aria-label="Send message"
-                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send aria-hidden="true" className="size-4" />
               </button>
             </form>
-            <p className="mt-2 text-[10px] leading-4 text-slate-500">
+            <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
               This chatbot gives general information only. For personal medical
               advice, please consult a doctor or healthcare professional.
             </p>
@@ -235,7 +235,7 @@ export function ChatWidget() {
         aria-label={isOpen ? "Close chat" : "Open chat"}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className="flex size-14 items-center justify-center rounded-full bg-red-600 text-white shadow-lg shadow-red-950/30 transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+        className="flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-red-950/30 transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {isOpen ? (
           <X aria-hidden="true" className="size-6" />

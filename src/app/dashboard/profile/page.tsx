@@ -130,23 +130,23 @@ function ProfileSkeleton() {
       aria-label="Loading profile"
     >
       <div className="space-y-2">
-        <div className="h-8 w-40 animate-pulse rounded bg-slate-200" />
-        <div className="h-4 w-72 max-w-full animate-pulse rounded bg-slate-200" />
+        <div className="h-8 w-40 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-72 max-w-full animate-pulse rounded bg-muted" />
       </div>
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardHeader className="flex flex-row items-center gap-4">
-          <div className="size-20 animate-pulse rounded-full bg-slate-200" />
+          <div className="size-20 animate-pulse rounded-full bg-muted" />
           <div className="flex-1 space-y-2">
-            <div className="h-5 w-36 animate-pulse rounded bg-slate-200" />
-            <div className="h-4 w-48 animate-pulse rounded bg-slate-200" />
+            <div className="h-5 w-36 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-48 animate-pulse rounded bg-muted" />
           </div>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             {Array.from({ length: 5 }, (_, index) => (
               <div key={index} className="space-y-2">
-                <div className="h-4 w-20 animate-pulse rounded bg-slate-200" />
-                <div className="h-9 animate-pulse rounded-lg bg-slate-100" />
+                <div className="h-4 w-20 animate-pulse rounded bg-muted" />
+                <div className="h-9 animate-pulse rounded-lg bg-muted" />
               </div>
             ))}
           </div>
@@ -362,16 +362,16 @@ export default function ProfilePage() {
   if (!profile) {
     return (
       <section className="mx-auto w-full max-w-3xl">
-        <Card className="border border-slate-200 bg-white shadow-sm">
+        <Card className="border border-border bg-card shadow-sm">
           <CardContent className="flex flex-col items-center gap-4 py-10 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-primary">
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <AlertCircle aria-hidden="true" className="size-6" />
             </span>
             <div className="space-y-1">
-              <h1 className="text-xl font-semibold text-slate-900">
+              <h1 className="text-xl font-semibold text-foreground">
                 We couldn&apos;t load your profile
               </h1>
-              <p className="text-sm text-slate-600" role="alert">
+              <p className="text-sm text-muted-foreground" role="alert">
                 {loadError ?? "Please try again."}
               </p>
             </div>
@@ -392,18 +392,18 @@ export default function ProfilePage() {
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
           Account
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Your profile
         </h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
           View and manage the details associated with your account.
         </p>
       </div>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-4">
-            <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-red-50 text-2xl font-bold text-red-700 ring-4 ring-red-50">
+            <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-2xl font-bold text-primary ring-4 ring-primary/20">
               {visibleAvatar ? (
                 <Image
                   src={visibleAvatar}
@@ -418,7 +418,7 @@ export default function ProfilePage() {
               )}
             </div>
             <div className="min-w-0">
-              <CardTitle className="truncate text-xl font-semibold text-slate-900">
+              <CardTitle className="truncate text-xl font-semibold text-foreground">
                 {profile.name}
               </CardTitle>
               <CardDescription className="mt-1 truncate">
@@ -443,8 +443,8 @@ export default function ProfilePage() {
           {isEditing && (
             <div className="mb-5 space-y-2">
               <Label htmlFor="profile-avatar">Profile photo</Label>
-              <div className="flex flex-col gap-3 rounded-lg border border-dashed border-slate-300 p-4 sm:flex-row sm:items-center">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-red-50 text-primary">
+              <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-4 sm:flex-row sm:items-center">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Upload aria-hidden="true" className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
@@ -462,7 +462,7 @@ export default function ProfilePage() {
                       );
                     }}
                   />
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Choose an image to update your profile photo.
                   </p>
                 </div>
@@ -543,7 +543,7 @@ export default function ProfilePage() {
                   className="flex h-9 items-center"
                   aria-label={`Role: ${profile.role}`}
                 >
-                  <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-sm font-semibold capitalize text-red-700 ring-1 ring-inset ring-red-200">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold capitalize text-primary ring-1 ring-inset ring-primary/20">
                     <UserRound aria-hidden="true" className="size-4" />
                     {profile.role}
                   </span>
@@ -564,7 +564,7 @@ export default function ProfilePage() {
             </div>
 
             {isEditing && (
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
                 <Button
                   type="button"
                   variant="outline"

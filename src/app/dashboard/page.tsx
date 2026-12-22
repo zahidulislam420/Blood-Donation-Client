@@ -250,24 +250,24 @@ function DonorRecentRequests() {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           Recent Donation Requests
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-muted-foreground">
           A quick look at your latest requests.
         </p>
       </div>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardContent className="p-0">
           {isLoading ? (
             <RecentRequestsSkeleton />
           ) : loadError ? (
             <div className="flex flex-col items-center gap-4 px-5 py-10 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+              <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <AlertCircle aria-hidden="true" className="size-6" />
               </span>
-              <p className="max-w-xl text-sm text-slate-600" role="alert">
+              <p className="max-w-xl text-sm text-muted-foreground" role="alert">
                 {loadError}
               </p>
               <Button type="button" variant="outline" onClick={onChanged}>

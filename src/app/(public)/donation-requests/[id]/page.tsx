@@ -41,6 +41,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { authenticatedRequest } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
+import { SectionWave } from "@/components/shared/SectionWave";
 import type { LucideIcon } from "lucide-react";
 
 type DonationRequestStatus =
@@ -78,10 +79,13 @@ type RequestLoadState =
   | { id: string; version: number; state: "error"; message: string };
 
 const STATUS_STYLES: Record<DonationRequestStatus, string> = {
-  pending: "border-yellow-200 bg-yellow-50 text-yellow-800",
-  inprogress: "border-blue-200 bg-blue-50 text-blue-800",
-  done: "border-green-200 bg-green-50 text-green-800",
-  canceled: "border-red-200 bg-red-50 text-red-800",
+  pending:
+    "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-300",
+  inprogress:
+    "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300",
+  done:
+    "border-green-200 bg-green-50 text-green-800 dark:border-green-900/60 dark:bg-green-950/40 dark:text-green-300",
+  canceled: "border-primary/25 bg-primary/10 text-primary",
 };
 
 const STATUS_LABELS: Record<DonationRequestStatus, string> = {
@@ -223,7 +227,7 @@ function isNotFoundError(error: unknown): boolean {
 function RequestDetailsSkeleton() {
   return (
     <section
-      className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"
+      className="bg-cream mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"
       role="status"
       aria-label="Loading donation request details"
     >
@@ -232,15 +236,15 @@ function RequestDetailsSkeleton() {
         <Skeleton className="h-4 w-36" />
         <Skeleton className="mt-2 h-8 w-72 max-w-full" />
       </div>
-      <Card className="border border-slate-200 bg-white shadow-sm">
-        <CardHeader className="border-b border-slate-100 px-5 py-5 sm:px-7">
+      <Card className="border border-border bg-card shadow-sm">
+        <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
           <Skeleton className="h-6 w-52" />
           <Skeleton className="mt-2 h-4 w-72 max-w-full" />
         </CardHeader>
         <CardContent className="px-5 py-5 sm:px-7 sm:py-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {Array.from({ length: 10 }, (_, index) => (
-              <div key={index} className="space-y-3 rounded-xl bg-slate-50 p-4">
+              <div key={index} className="space-y-3 rounded-xl bg-background p-4">
                 <Skeleton className="h-4 w-28" />
                 <Skeleton className="h-5 w-44 max-w-full" />
               </div>
@@ -266,12 +270,12 @@ function DetailItem({
   className?: string;
 }) {
   return (
-    <div className={`rounded-xl border border-slate-200 bg-slate-50/70 p-4 ${className}`}>
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        <Icon aria-hidden="true" className="size-4 text-red-600" />
+    <div className={`rounded-xl border border-border bg-background/70 p-4 ${className}`}>
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <Icon aria-hidden="true" className="size-4 text-primary" />
         {label}
       </div>
-      <p className="mt-2 break-words text-sm font-medium leading-6 text-slate-900">
+      <p className="mt-2 break-words text-sm font-medium leading-6 text-foreground">
         {value || "—"}
       </p>
     </div>
@@ -369,19 +373,19 @@ export default function DonationRequestDetailsPage() {
 
   if (loadState.state !== "ready") {
     return (
-      <section className="mx-auto flex w-full max-w-3xl flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
-        <Card className="w-full border border-slate-200 bg-white shadow-sm">
+      <section className="bg-cream mx-auto flex w-full max-w-3xl flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
+        <Card className="w-full border border-border bg-card shadow-sm">
           <CardContent className="flex flex-col items-center gap-4 px-5 py-10 text-center sm:px-8">
-            <span className="flex size-12 items-center justify-center rounded-full bg-red-50 text-red-700">
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
               <AlertCircle aria-hidden="true" className="size-6" />
             </span>
             <div className="space-y-1">
-              <h1 className="text-xl font-semibold text-slate-900">
+              <h1 className="text-xl font-semibold text-foreground">
                 {loadState.state === "notFound"
                   ? "Donation request unavailable"
                   : "We couldn’t load this donation request"}
               </h1>
-              <p className="max-w-lg text-sm leading-6 text-slate-600" role="alert">
+              <p className="max-w-lg text-sm leading-6 text-muted-foreground" role="alert">
                 {loadState.message}
               </p>
             </div>
@@ -439,7 +443,7 @@ export default function DonationRequestDetailsPage() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <section className="wave-section bg-hero mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <Link
         href="/donation-requests"
         className={buttonVariants({
@@ -455,14 +459,14 @@ export default function DonationRequestDetailsPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
           Community request
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="mt-1 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Donation Request Details
         </h1>
       </div>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
-        <CardHeader className="border-b border-slate-100 px-5 py-5 sm:px-7">
-          <CardTitle className="text-xl font-semibold text-slate-900">
+      <Card className="border border-border bg-card shadow-sm">
+        <CardHeader className="border-b border-border px-5 py-5 sm:px-7">
+          <CardTitle className="text-xl font-semibold text-foreground">
             Request information
           </CardTitle>
           <CardDescription>
@@ -501,14 +505,14 @@ export default function DonationRequestDetailsPage() {
               label="Full address"
               value={request.fullAddress}
             />
-            <div className="rounded-xl border border-red-100 bg-red-50/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-red-700">
+            <div className="rounded-xl border border-primary/25 bg-primary/10 p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary">
                 <Droplet aria-hidden="true" className="size-4" />
                 Blood group
               </div>
               <Badge
                 variant="outline"
-                className="mt-2 h-auto min-h-8 border-red-200 bg-white px-3 py-1 text-base font-bold text-red-700"
+                className="mt-2 h-auto min-h-8 border-primary/25 bg-card px-3 py-1 text-base font-bold text-primary"
               >
                 {request.bloodGroup}
               </Badge>
@@ -523,9 +527,9 @@ export default function DonationRequestDetailsPage() {
               label="Donation time"
               value={request.donationTime}
             />
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <Activity aria-hidden="true" className="size-4 text-red-600" />
+            <div className="rounded-xl border border-border bg-background/70 p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <Activity aria-hidden="true" className="size-4 text-primary" />
                 Status
               </div>
               <Badge
@@ -559,24 +563,24 @@ export default function DonationRequestDetailsPage() {
         </CardContent>
       </Card>
 
-      <Card className="border border-slate-200 bg-white shadow-sm">
+      <Card className="border border-border bg-card shadow-sm">
         <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-1">
-            <h2 className="font-semibold text-slate-900">Can you help?</h2>
+            <h2 className="font-semibold text-foreground">Can you help?</h2>
             {isRequester && (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted-foreground">
                 This is your own request.
               </p>
             )}
             {request.status !== "pending" && (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted-foreground">
                 {request.status === "inprogress"
                   ? "This request has already been taken."
                   : "This request is closed."}
               </p>
             )}
             {request.status === "pending" && !isRequester && isBlocked && (
-              <p className="text-sm text-red-700" role="status">
+              <p className="text-sm text-primary" role="status">
                 Blocked users cannot donate.
               </p>
             )}
@@ -619,7 +623,7 @@ export default function DonationRequestDetailsPage() {
                         value={session.user.name}
                         readOnly
                         aria-readonly="true"
-                        className="bg-slate-50"
+                        className="bg-background"
                       />
                     </div>
                     <div className="space-y-2">
@@ -630,10 +634,10 @@ export default function DonationRequestDetailsPage() {
                         value={session.user.email}
                         readOnly
                         aria-readonly="true"
-                        className="bg-slate-50"
+                        className="bg-background"
                       />
                     </div>
-                    <p className="text-sm leading-6 text-slate-600">
+                    <p className="text-sm leading-6 text-muted-foreground">
                       Please confirm that you are available to donate for this
                       request.
                     </p>
@@ -671,6 +675,7 @@ export default function DonationRequestDetailsPage() {
           )}
         </CardContent>
       </Card>
+      <SectionWave tone="cream" />
     </section>
   );
 }
