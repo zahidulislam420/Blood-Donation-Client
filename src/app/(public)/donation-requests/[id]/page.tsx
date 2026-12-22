@@ -285,7 +285,12 @@ function DetailItem({
 export default function DonationRequestDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
   const [reloadVersion, setReloadVersion] = useState(0);
   const [loadState, setLoadState] = useState<RequestLoadState>({
     id: "",
@@ -296,16 +301,16 @@ export default function DonationRequestDetailsPage() {
   const [isDonating, setIsDonating] = useState(false);
 
   useEffect(() => {
-    if (isPending || session) {
+    if (isPending || sessionError || session) {
       return;
     }
 
     const returnPath = `/donation-requests/${encodeURIComponent(id)}`;
     router.replace(`/login?redirect=${encodeURIComponent(returnPath)}`);
-  }, [id, isPending, router, session]);
+  }, [id, isPending, router, session, sessionError]);
 
   useEffect(() => {
-    if (isPending || !session || !id) {
+    if (isPending || sessionError || !session || !id) {
       return;
     }
 
@@ -359,7 +364,41 @@ export default function DonationRequestDetailsPage() {
     return () => {
       isActive = false;
     };
-  }, [id, isPending, reloadVersion, session]);
+  }, [id, isPending, reloadVersion, session, sessionError]);
+
+  function retryLoadingRequest() {
+    const nextVersion = reloadVersion + 1;
+    setLoadState({ id, version: nextVersion, state: "loading" });
+    setReloadVersion(nextVersion);
+  }
+
+  if (sessionError) {
+    return (
+      <section className="bg-cream mx-auto flex w-full max-w-3xl flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
+        <Card className="w-full border border-border bg-card shadow-sm">
+          <CardContent
+            className="flex flex-col items-center gap-4 px-5 py-10 text-center sm:px-8"
+            role="alert"
+          >
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <AlertCircle aria-hidden="true" className="size-6" />
+            </span>
+            <div className="space-y-1">
+              <h1 className="text-xl font-semibold text-foreground">
+                We couldn&apos;t verify your session
+              </h1>
+              <p className="max-w-lg text-sm leading-6 text-muted-foreground">
+                Check your connection and try again.
+              </p>
+            </div>
+            <Button type="button" onClick={() => void refetchSession()}>
+              Try again
+            </Button>
+          </CardContent>
+        </Card>
+      </section>
+    );
+  }
 
   if (
     isPending ||
@@ -389,6 +428,15 @@ export default function DonationRequestDetailsPage() {
                 {loadState.message}
               </p>
             </div>
+              {loadState.state === "error" && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={retryLoadingRequest}
+                >
+                  Try again
+                </Button>
+              )}
             <Link
               href="/donation-requests"
               className={buttonVariants({ variant: "outline" })}

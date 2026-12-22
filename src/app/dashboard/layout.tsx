@@ -22,6 +22,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { Button } from "@/components/ui/button";
 import {
   getDashboardNavItems,
   isDashboardRouteAllowed,
@@ -36,21 +37,39 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/dashboard/all-blood-donation-request": Droplets,
 };
 
-function LoadingScreen() {
+function LoadingScreen({
+  onRetry,
+}: {
+  onRetry?: () => void;
+}) {
   return (
     <main
       className="flex min-h-screen items-center justify-center bg-background"
-      role="status"
-      aria-label="Loading your dashboard"
+      role={onRetry ? "alert" : "status"}
+      aria-label={onRetry ? "Unable to verify your session" : "Loading your dashboard"}
     >
-      <div className="flex flex-col items-center gap-3">
-        <LoaderCircle
-          aria-hidden="true"
-          className="size-9 animate-spin text-primary"
-        />
-        <span className="text-sm font-medium text-muted-foreground">
-          Loading your dashboard...
-        </span>
+      <div className="flex flex-col items-center gap-3 px-4 text-center">
+        {onRetry ? (
+          <>
+            <span className="text-sm font-medium text-muted-foreground">
+              We couldn&apos;t verify your session. Check your connection and try
+              again.
+            </span>
+            <Button type="button" onClick={onRetry}>
+              Try again
+            </Button>
+          </>
+        ) : (
+          <>
+            <LoaderCircle
+              aria-hidden="true"
+              className="size-9 animate-spin text-primary"
+            />
+            <span className="text-sm font-medium text-muted-foreground">
+              Loading your dashboard...
+            </span>
+          </>
+        )}
       </div>
     </main>
   );
@@ -199,7 +218,12 @@ export default function DashboardLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session, isPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
@@ -212,7 +236,7 @@ export default function DashboardLayout({
   const avatarUrl = user?.avatar || user?.image;
 
   useEffect(() => {
-    if (isPending) {
+    if (isPending || sessionError) {
       return;
     }
 
@@ -224,7 +248,7 @@ export default function DashboardLayout({
     if (!isDashboardRouteAllowed(session.user.role, pathname)) {
       router.replace("/dashboard");
     }
-  }, [isPending, pathname, router, session]);
+  }, [isPending, pathname, router, session, sessionError]);
 
   useEffect(() => {
     if (!isDrawerOpen) {
@@ -261,6 +285,10 @@ export default function DashboardLayout({
     } finally {
       setIsSigningOut(false);
     }
+  }
+
+  if (sessionError) {
+    return <LoadingScreen onRetry={() => void refetchSession()} />;
   }
 
   if (isPending || !session || !hasAccess) {

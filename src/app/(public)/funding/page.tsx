@@ -210,7 +210,12 @@ function formatFundingDate(value: string): string {
 
 export default function FundingPage() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
   const [page, setPage] = useState(1);
   const [reloadVersion, setReloadVersion] = useState(0);
   const [pageData, setPageData] = useState<FundingPageData | null>(null);
@@ -230,12 +235,12 @@ export default function FundingPage() {
   });
 
   useEffect(() => {
-    if (isPending || session) {
+    if (isPending || sessionError || session) {
       return;
     }
 
     router.replace("/login?redirect=/funding");
-  }, [isPending, router, session]);
+  }, [isPending, router, session, sessionError]);
 
   useEffect(() => {
     if (paymentResultHandled.current) {
@@ -260,7 +265,7 @@ export default function FundingPage() {
   }, [router]);
 
   useEffect(() => {
-    if (isPending || !session) {
+    if (isPending || sessionError || !session) {
       return;
     }
 
@@ -305,7 +310,7 @@ export default function FundingPage() {
     return () => {
       isActive = false;
     };
-  }, [isPending, page, reloadVersion, session]);
+  }, [isPending, page, reloadVersion, session, sessionError]);
 
   async function onSubmit(values: FundingFormValues) {
     if (userIsBlocked) {
@@ -361,6 +366,33 @@ export default function FundingPage() {
   const pageItems = getPageItems(totalPages, page);
   const firstItem = total === 0 ? 0 : (page - 1) * limit + 1;
   const lastItem = Math.min(page * limit, total);
+
+  if (sessionError) {
+    return (
+      <div className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+        <Card className="w-full max-w-lg border border-border bg-card shadow-sm">
+          <CardContent
+            className="flex flex-col items-center gap-4 py-10 text-center"
+            role="alert"
+          >
+            <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <AlertCircle aria-hidden="true" className="size-6" />
+            </span>
+            <p className="text-sm leading-6 text-muted-foreground">
+              We couldn&apos;t verify your session. Check your connection and try
+              again.
+            </p>
+            <Button
+              type="button"
+              onClick={() => void refetchSession()}
+            >
+              Try again
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (isPending || !session) {
     return (
