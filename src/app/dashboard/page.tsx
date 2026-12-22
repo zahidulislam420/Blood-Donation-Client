@@ -7,6 +7,7 @@ import DonationRequestTable, {
   type DonationRequest,
 } from "@/components/dashboard/DonationRequestTable";
 import { AdminStats } from "@/components/dashboard/AdminStats";
+import { RequestsChart } from "@/components/dashboard/RequestsChart";
 import { WelcomeSection } from "@/components/dashboard/WelcomeSection";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -309,7 +310,12 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">
       <WelcomeSection userName={user?.name || "User"} />
-      {isAdminOrVolunteer && <AdminStats />}
+      {isAdminOrVolunteer && (
+        <>
+          <AdminStats />
+          <RequestsChart />
+        </>
+      )}
       {user?.role === "donor" && <DonorRecentRequests />}
     </div>
   );
