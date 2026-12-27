@@ -26,6 +26,10 @@ const globalForMongo = globalThis as typeof globalThis & {
 const client = globalForMongo.mongoClient ?? new MongoClient(mongoUri);
 globalForMongo.mongoClient = client;
 
+export async function connectMongo() {
+  await client.connect();
+}
+
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   secret,
